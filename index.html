@@ -102,9 +102,44 @@ details summary{cursor:pointer;font-weight:900;color:var(--accent)}
 .res .card h3 .num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;background:var(--ink);color:#fff;font-size:12px}
 .mapbox svg{width:100%;height:auto;display:block}
 .src{font-size:12px;color:var(--sub);margin-top:10px}
+
+#intro{position:fixed;inset:0;z-index:100;background:#0f1115;overflow:hidden;color:#f5efe2;display:grid;place-items:center;transition:opacity .5s}
+#intro.out{opacity:0;pointer-events:none}
+#intro.shake{animation:shake .25s linear}
+@keyframes shake{0%,100%{transform:none}25%{transform:translate(6px,-4px)}50%{transform:translate(-5px,3px)}75%{transform:translate(3px,4px)}}
+.ilines{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 24px}
+.ilines p{grid-area:1/1;margin:0;font-weight:900;font-size:clamp(22px,3.6vw,42px);line-height:1.45;letter-spacing:-.02em;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.ilines p.on{opacity:1;transform:none}
+.ilines p em{font-style:normal;color:#d63a1f}
+.ilines p small{display:block;font-size:.62em;font-weight:500;color:#b9b2a5;margin-top:10px}
+.iball{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;opacity:0;will-change:transform}
+.iball.pitch{opacity:1;animation:pitch .8s cubic-bezier(.3,.1,.6,1) forwards}
+.iball.hit{opacity:1;animation:hit 1.3s cubic-bezier(.5,0,.85,.4) forwards}
+@keyframes pitch{from{transform:translate(60vw,-12vh) scale(.3) rotate(0)}to{transform:translate(-28vw,4vh) scale(.55) rotate(-620deg)}}
+@keyframes hit{from{transform:translate(-28vw,4vh) scale(.55) rotate(-620deg)}to{transform:translate(0,0) scale(30) rotate(-300deg)}}
+.ibat{position:absolute;left:-40vw;top:60vh;width:62vw;height:clamp(40px,6vw,70px);border-radius:0 999px 999px 0;
+background:linear-gradient(180deg,#e2b27a,#b97b43 55%,#8a5528);box-shadow:inset -10px 0 0 #7a4a22;transform-origin:0 50%;transform:rotate(-70deg);opacity:0}
+.ibat.swing{opacity:1;animation:swing .45s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes swing{0%{transform:rotate(-70deg)}70%{transform:rotate(-2deg)}100%{transform:rotate(12deg);opacity:0}}
+.iflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.iflash.on{animation:flash .3s ease-out}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+.iskip{position:absolute;right:24px;bottom:22px;background:transparent;border:1.5px solid #5f5a52;color:#b9b2a5;font:inherit;font-size:13px;font-weight:700;padding:7px 14px;border-radius:6px;cursor:pointer}
+.iskip:hover{color:#fff;border-color:#fff}
+body.intro-on{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.iball,.ibat,.iflash{display:none}}
 </style>
 </head>
 <body>
+<div id="intro" hidden aria-label="프로젝트 소개">
+<div class="ilines"><p id="il1">2027년, <em>LG와 두산</em>은<br>잠실 주경기장으로 갑니다.</p><p id="il2">좌석은 <em>18,000석</em>,<br>나가는 길은 <em>두 갈래뿐</em>.</p><p id="il3">그래서, <em>인명피해를 최소화</em>하기 위해<br>어떤 경기에 사람이 몰릴지 미리 예측했습니다.</p></div>
+<div class="ibat" id="ibat"></div>
+<svg class="iball" id="iball" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#f5efe2" stroke="#d8d0c0" stroke-width="2"/>
+<path d="M30 12 C50 35 50 85 30 108" fill="none" stroke="#d63a1f" stroke-width="2.6"/><path d="M90 12 C70 35 70 85 90 108" fill="none" stroke="#d63a1f" stroke-width="2.6"/>
+<g stroke="#d63a1f" stroke-width="2" stroke-linecap="round"><path d="M33 22l7-3M38 32l7-2M41 43l7-1M42 55h7M42 66l7 1M40 77l7 2M37 88l7 3M33 98l7 3"/><path d="M87 22l-7-3M82 32l-7-2M79 43l-7-1M78 55h-7M78 66l-7 1M80 77l-7 2M83 88l-7 3M87 98l-7 3"/></g></svg>
+<div class="iflash" id="iflash"></div>
+<button class="iskip" id="iskip">건너뛰기 ▶</button>
+</div>
 <header><div class="bar">
 <a class="logo" href="#home">JAMSIL<b>2027</b></a>
 <nav><a href="#home" data-p="home">홈</a><a href="#fan" data-p="fan">관람객용 · 직관 안전 가이드</a><a href="#ops" data-p="ops">운영자용 · 경기 대응 계획</a><a href="#analysis" data-p="analysis">분석 결과</a></nav>
@@ -390,6 +425,25 @@ document.getElementById('profT').innerHTML='<tr><th>시작 시간</th><th class=
 (()=>{const d=18000*S.rd*S.prof['18:30'].on[21];const n={잠실새내:S.normal.잠실새내.평일.on[21],봉은사:S.normal.봉은사.평일.on[21]};const sa={잠실새내:S.share.dep['종합운동장(2)']+S.share.dep['잠실새내(2)'],봉은사:S.share.dep['종합운동장(9)']+S.share.dep['봉은사(9)']};
  document.getElementById('scT').innerHTML='<tr><th>역</th><th class="n">평소</th><th class="n">A. 노선 유지</th><th class="n">B. 출입로 5:5</th></tr>'+['잠실새내','봉은사'].map(k=>{const A=n[k]+d*sa[k],B=n[k]+d*.5;return`<tr><td>${k}역</td><td class="n">${fmt(n[k])}명</td><td class="n">${fmt(r100(A))}명 (${(A/n[k]).toFixed(1)}배)</td><td class="n">${fmt(r100(B))}명 (${(B/n[k]).toFixed(1)}배)</td></tr>`}).join('')})();
 document.getElementById('egT').innerHTML='<tr><th>출입로 폭 합계</th><th class="n">지침 최대 (82명)</th><th class="n">관측 수준 (60명)</th></tr>'+S.A.widths.map(w=>`<tr><td>${w}m${w===6?' (2023 계획 경사로 하나)':''}</td><td class="n">${Math.round(18000/(w*82))}분</td><td class="n">${Math.round(18000/(w*60))}분</td></tr>`).join('');
+
+// INTRO (첫 방문 1회)
+(function(){const el=document.getElementById('intro');let seen=false;try{seen=sessionStorage.getItem('introSeen')==='1'}catch(e){}
+ const h=(location.hash||'#home').slice(1);if(seen||h!=='home')return;
+ el.hidden=false;document.body.classList.add('intro-on');const ts=[];const at=(ms,f)=>ts.push(setTimeout(f,ms));const $=id=>document.getElementById(id);
+ const end=()=>{ts.forEach(clearTimeout);el.classList.add('out');document.body.classList.remove('intro-on');try{sessionStorage.setItem('introSeen','1')}catch(e){}
+  setTimeout(()=>el.remove(),550);removeEventListener('keydown',end)};
+ $('iskip').addEventListener('click',end);el.addEventListener('click',e=>{if(e.target.id!=='iskip')end()});addEventListener('keydown',end);
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ at(150,()=>$('il1').classList.add('on'));
+ at(1350,()=>{$('il1').classList.remove('on');$('il2').classList.add('on')});
+ at(2550,()=>{$('il2').classList.remove('on');$('il3').classList.add('on')});
+ if(reduce){at(4300,end);return}
+ at(3700,()=>{$('il3').classList.remove('on');$('iball').classList.add('pitch')});
+ at(4250,()=>$('ibat').classList.add('swing'));
+ at(4500,()=>{$('iball').classList.remove('pitch');$('iball').classList.add('hit');$('iflash').classList.add('on');el.classList.add('shake')});
+ at(5800,()=>{el.style.background='#f5efe2'});
+ at(6000,end);
+})();
 function route(){const p=(location.hash||'#home').slice(1);document.querySelectorAll('section.page').forEach(s=>s.classList.toggle('on',s.id===p));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 </script>
