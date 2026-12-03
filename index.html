@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>잠실 2027 · 관람 수요 예측</title>
+<title>잠실 2027 · 직관 안전 가이드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Archivo+Black&display=swap" rel="stylesheet">
 <style>
@@ -89,12 +89,25 @@ tr.best td{background:#fbe6e0;font-weight:900}
 .check li.new:before{background:var(--crit)}
 footer{text-align:center;font-size:12.5px;color:var(--sub);padding:24px 20px 50px;border-top:1px solid var(--line);max-width:1080px;margin:0 auto}
 details summary{cursor:pointer;font-weight:900;color:var(--accent)}
+
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14.5px}
+.kv b{font-weight:900}
+.big{font-family:"Archivo Black",sans-serif;font-size:30px;line-height:1.1}
+.big small{font-family:"Noto Sans KR";font-size:13px;font-weight:900;margin-left:3px}
+.mini{font-size:12.5px;color:var(--sub)}
+.warn li{margin:8px 0}
+.res{display:grid;gap:18px;margin-top:20px}
+.res .card h3{display:flex;align-items:center;gap:8px}
+.res .card h3 .num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;background:var(--ink);color:#fff;font-size:12px}
+.mapbox svg{width:100%;height:auto;display:block}
+.src{font-size:12px;color:var(--sub);margin-top:10px}
 </style>
 </head>
 <body>
 <header><div class="bar">
 <a class="logo" href="#home">JAMSIL<b>2027</b></a>
-<nav><a href="#home" data-p="home">홈</a><a href="#fan" data-p="fan">관중용 · 혼잡 예보</a><a href="#ops" data-p="ops">운영자용 · 대응 등급</a><a href="#analysis" data-p="analysis">분석 결과</a></nav>
+<nav><a href="#home" data-p="home">홈</a><a href="#fan" data-p="fan">관람객용 · 직관 안전 가이드</a><a href="#ops" data-p="ops">운영자용 · 경기 대응 계획</a><a href="#analysis" data-p="analysis">분석 결과</a></nav>
 </div></header>
 <main>
 
@@ -102,20 +115,35 @@ details summary{cursor:pointer;font-weight:900;color:var(--accent)}
 <section class="page" id="home">
 <div class="hero">
 <div class="kicker">인공지능개론 기말 프로젝트</div>
-<h1>2027 잠실 주경기장,<br>어떤 경기에 사람이 몰릴까?</h1>
-<p class="lead">2027년부터 LG와 두산은 잠실 주경기장에서 홈경기를 치러요. 좌석은 1·2층 18,000석으로, 지금의 잠실야구장(23,750석)보다 적어요. 지난 4시즌 관중 데이터로 18,000명을 넘는 경기와 매진급 경기를 예측하고, 그 결과를 관중과 운영자 모두에게 맞게 보여 줘요.</p>
+<h1>2027 잠실 주경기장,<br>나가는 길은 두 갈래뿐</h1>
+<p class="lead">2027년부터 LG와 두산은 잠실 주경기장에서 홈경기를 치러요. 주변 공사로 종합운동장역 방면이 통제되고, 진출입로는 봉은사 방면과 신천중 방면 두 갈래뿐이에요. 경기별 관람 수요와 지하철 혼잡을 예측해서, 관람객에게는 안전한 이동 방법을, 운영자에게는 교통·인력 대책을 알려 줘요.</p>
 <div class="grid4" style="margin-top:32px" id="homeStats"></div>
-<div class="btns"><a class="btn" href="#fan">관중용 혼잡 예보 보기</a><a class="btn ghost" href="#ops">운영자용 대응 등급 보기</a></div>
+<div class="btns"><a class="btn" href="#fan">관람객용 직관 안전 가이드</a><a class="btn ghost" href="#ops">운영자용 경기 대응 계획</a></div>
 </div>
 <h2>문제</h2>
 <div class="grid3">
-<div class="card"><h3>수요는 계속 늘고 있어요</h3><p class="note" style="font-size:15px">잠실 평균 관중은 2023년 15,085명에서 2026년 21,734명으로 늘었어요. 2026 시즌에는 144경기 중 122경기가 18,000명을 넘었어요.</p></div>
-<div class="card"><h3>좌석은 줄어들어요</h3><p class="note" style="font-size:15px">주경기장 주변 MICE 공사로 이동 통로가 제한되어 1·2층 18,000석만 운영해요. 3층은 주요 경기에 한해 개방이 검토되는 공간이에요.</p></div>
-<div class="card"><h3>병목이 생겨요</h3><p class="note" style="font-size:15px">수요가 좌석을 넘는 날에는 경기장 주변과 지하철역에 사람이 몰려요. 어떤 경기가 그런 날인지 미리 알면 교통과 입·퇴장을 준비할 수 있어요.</p></div>
+<div class="card"><h3>출입로가 제한돼요</h3><p class="note" style="font-size:15px">잠실 일대가 공사 현장이 되면서 종합운동장역 방면이 전면 통제돼요. 대체구장으로 가는 길은 봉은사 방면과 신천중 방면 두 갈래뿐이에요.</p></div>
+<div class="card"><h3>수요는 계속 늘어요</h3><p class="note" style="font-size:15px">2026 시즌 잠실 144경기 중 122경기(85%)가 18,000명을 넘었어요. 대부분의 경기에서 주경기장이 꽉 찰 수 있어요.</p></div>
+<div class="card"><h3>퇴장이 한꺼번에 몰려요</h3><p class="note" style="font-size:15px">지하철 데이터를 보면 경기가 끝난 뒤 1시간 동안 경기 관련 승차의 절반 이상이 몰려요. 서울시도 일시 퇴장을 가장 큰 위험으로 보고 좌석을 18,000석으로 제한했어요.</p></div>
 </div>
+<h2>2027 동선 개념도</h2>
+<div class="card mapbox"><svg viewBox="0 0 760 330" role="img" aria-label="주경기장과 두 출입로, 인근 역 개념도">
+<rect x="0" y="0" width="760" height="330" fill="#f7f3ea"/>
+<path d="M150 0 C140 120 160 210 130 330" stroke="#a9c3d9" stroke-width="22" fill="none"/><text x="120" y="320" font-size="12" fill="#5f5a52">탄천</text>
+<rect x="300" y="40" width="280" height="70" rx="6" fill="#ebe6dc" stroke="#b9b2a5" stroke-dasharray="5 4"/><text x="440" y="80" font-size="13" text-anchor="middle" fill="#5f5a52">공사 구역 (돔구장 등)</text>
+<ellipse cx="440" cy="210" rx="95" ry="70" fill="#173f2c"/><text x="440" y="206" font-size="15" font-weight="900" text-anchor="middle" fill="#fff">주경기장</text><text x="440" y="226" font-size="12" text-anchor="middle" fill="#e3dccd">18,000석</text>
+<path d="M345 210 L170 210" stroke="#d63a1f" stroke-width="5"/><polygon points="170,202 154,210 170,218" fill="#d63a1f"/>
+<text x="258" y="200" font-size="13" font-weight="900" text-anchor="middle" fill="#14161a">봉은사 방면 (봉은교)</text>
+<circle cx="70" cy="210" r="16" fill="#c79a2e"/><text x="70" y="215" font-size="12" font-weight="900" text-anchor="middle" fill="#fff">9</text><text x="70" y="248" font-size="13" font-weight="900" text-anchor="middle">봉은사역</text>
+<path d="M520 170 L640 110" stroke="#d63a1f" stroke-width="5"/><polygon points="636,101 655,103 644,118" fill="#d63a1f"/>
+<text x="600" y="160" font-size="13" font-weight="900" fill="#14161a">신천중 방면</text>
+<circle cx="690" cy="80" r="16" fill="#1f8a3b"/><text x="690" y="85" font-size="12" font-weight="900" text-anchor="middle" fill="#fff">2</text><text x="690" y="118" font-size="13" font-weight="900" text-anchor="middle">잠실새내역</text>
+<circle cx="440" cy="18" r="13" fill="#9a968f"/><text x="460" y="23" font-size="12.5" fill="#5f5a52">종합운동장역 방면 · 통제</text>
+<path d="M432 10 L448 26 M448 10 L432 26" stroke="#c8202a" stroke-width="4"/>
+</svg><p class="src">※ 위치 관계만 나타낸 개념도예요. 실제 거리·경로와 다를 수 있어요. 근거: 서울신문(2026.7.15), 서울시 대체구장 발표(2024.7).</p></div>
 <h2>대응 등급</h2>
 <div class="card"><table>
-<tr><th>등급</th><th>의미</th><th>관중에게는</th></tr>
+<tr><th>등급</th><th>의미</th><th>관람객에게는</th></tr>
 <tr><td><span class="pill p0"><i></i>보통</span></td><td>18,000명 이하 예상</td><td>여유</td></tr>
 <tr><td><span class="pill p1"><i></i>만석</span></td><td>18,000석이 찰 것으로 예상</td><td>혼잡</td></tr>
 <tr><td><span class="pill p2"><i></i>초과수요</span></td><td>지금 잠실(23,750석)에서도 매진될 수준의 수요</td><td>매우 혼잡</td></tr>
@@ -125,21 +153,21 @@ details summary{cursor:pointer;font-weight:900;color:var(--accent)}
 
 <!-- FAN -->
 <section class="page" id="fan">
-<div class="kicker">관중용</div>
-<h1>잠실 혼잡 예보</h1>
-<p class="lead">보러 갈 경기의 조건을 고르면 얼마나 붐빌지, 언제 도착하면 좋을지 알려 드려요.</p>
+<div class="kicker">관람객용</div>
+<h1>직관 안전 가이드</h1>
+<p class="lead">보러 갈 경기를 고르면 얼마나 붐빌지, 조심할 점, 지하철이 붐비는 시간, 입장·퇴장에 걸리는 시간을 알려 드려요.</p>
 <div class="card" style="margin-top:24px"><form class="inp" id="fFan"></form></div>
-<div id="fanOut" style="margin-top:20px"></div>
-<p class="note" style="margin-top:16px">※ 혼잡 등급은 2023~2026 잠실 관중 데이터로 학습한 모델의 예측이에요. 도착 시간과 교통 팁은 등급에 따라 정해 둔 안내예요.</p>
+<div id="fanOut" class="res"></div>
+<p class="note" style="margin-top:16px">※ 혼잡 등급은 관중 예측 모델, 지하철 혼잡은 2023~2025 잠실 경기일 지하철 데이터, 소요시간은 경기장 안전 지침 기준의 추정치예요. 2027 주경기장 실제 운영과 다를 수 있어요.</p>
 </section>
 
 <!-- OPS -->
 <section class="page" id="ops">
 <div class="kicker">운영자용</div>
-<h1>경기별 대응 등급</h1>
-<p class="lead">경기 조건에 따른 예측 확률과 권장 조치를 확인하고, 시즌 전체에서 어떤 경기 유형에 대응이 필요한지 한눈에 볼 수 있어요.</p>
+<h1>경기 대응 계획</h1>
+<p class="lead">경기 조건에 따라 대응 등급, 출입로 위험, 대중교통 증편 규모, 필요한 입장구와 권장 조치를 한 화면에서 확인해요.</p>
 <div class="card" style="margin-top:24px"><form class="inp" id="fOps"></form></div>
-<div class="grid2" style="margin-top:20px" id="opsOut"></div>
+<div id="opsOut" class="res"></div>
 <h2>원정팀 × 요일 대응 등급표</h2>
 <p class="note" style="font-size:15px">위에서 고른 홈팀과 순위권 기준이에요. 공휴일이 아닌 날을 기준으로 했어요.</p>
 <div class="card" style="overflow-x:auto"><table class="mx" id="mx"></table></div>
@@ -153,140 +181,215 @@ details summary{cursor:pointer;font-weight:900;color:var(--accent)}
 <section class="page" id="analysis">
 <div class="kicker">분석 결과</div>
 <h1>데이터와 모델</h1>
-<p class="lead">어떤 데이터로 무엇을 예측했고, 모델이 얼마나 잘 맞혔는지 정리했어요.</p>
+<p class="lead">관람 수요 예측과 지하철 영향 분석, 2027 시나리오를 정리했어요.</p>
 
-<h2>1. 데이터</h2>
+<h2>1. 문제와 근거</h2>
+<div class="card"><ul class="tips">
+<li><b>좌석 제한:</b> 주경기장은 6만 석까지 수용할 수 있지만, 이동 통로 제한과 인파 집중 위험 때문에 1·2층 18,000석으로 조정됐어요 (서울시 발표, 2024.7).</li>
+<li><b>출입로 두 갈래:</b> 종합운동장역 방면이 전면 통제되고, 대체구장으로 가는 길은 봉은사 방면과 신천중 방면 두 갈래뿐이에요 (서울신문, 2026.7.15).</li>
+<li><b>퇴장 위험:</b> 유동인구 시뮬레이션에서 13,000석이 가장 적합했고 18,000석까지는 흐름에 무리가 없었어요. 경기 후 일시 퇴장을 안전하게 관리하려고 좌석을 줄였어요 (서울신문, 2026.7.15).</li>
+<li><b>2023년 초기 검토:</b> 봉은교 한 곳으로만 출입할 경우, 게이트보다 5.5m 높은 봉은교까지 폭 6m 임시 경사로로만 이동해야 해 보행 동선이 매우 열악하다고 평가됐어요 (2023.9 보도).</li></ul></div>
+
+<h2>2. 데이터</h2>
 <div class="grid2">
 <div class="card"><h3>사용한 데이터</h3><ul class="tips">
-<li>KBO 잠실 홈경기 관중 수 2022~2026 (시즌당 144경기, 총 720경기)</li>
-<li>KBO 일자별 팀 순위: 매월 1일 기준(전달 마지막 경기일까지)</li>
-<li>공휴일·대체공휴일·선거일</li>
-<li>기상청 ASOS 서울 일별 날씨 → 검토 후 제외</li></ul></div>
+<li>KBO 잠실 홈경기 관중 수 2022~2026 (720경기)</li>
+<li>KBO 일자별 팀 순위 (매월 1일 기준)</li>
+<li>KBO 경기 시작 시간 2023~2025 (432경기)</li>
+<li>서울교통공사 역별·일별·시간대별 승하차 2023~2025: 종합운동장·잠실새내(2호선), 종합운동장·봉은사(9호선)</li>
+<li>공휴일·대체공휴일·선거일</li></ul></div>
 <div class="card"><h3>정리 원칙</h3><ul class="tips">
 <li><b>2022 제외:</b> 코로나 이후 회복기라 수요 수준이 달라요.</li>
 <li><b>날씨 제외:</b> 비가 오면 경기가 취소되어, 열린 경기만으로는 날씨 효과를 배울 수 없어요.</li>
-<li><b>순위는 전달까지만:</b> 시즌 최종 순위는 미래 정보라 쓰지 않았어요. 3~4월은 '시즌 초반'으로 처리했어요.</li></ul></div>
+<li><b>순위는 전달까지만:</b> 미래 정보를 쓰지 않으려고 전달 마지막 경기일 기준 순위를 썼어요.</li>
+<li><b>9호선 원본 보정:</b> 3/21·6/21 하차 기록이 다음날 날짜로 잘못 적혀 있어 연번 순서로 바로잡았어요.</li></ul></div>
 </div>
 
-<h2>2. 잠실 관중 추이</h2>
+<h2>3. 관람 수요 예측</h2>
 <div class="grid2">
 <div class="card"><h3>경기당 평균 관중</h3><div class="chart" id="cAvg"></div></div>
 <div class="card"><h3>18,000명을 넘은 경기 비율</h3><div class="chart" id="cOver"></div></div>
 </div>
-<div class="card" style="margin-top:20px"><h3>2026 원정팀별 18,000명 초과 비율</h3><div class="chart" id="cAway"></div></div>
-
-<h2>3. 예측 문제와 변수</h2>
-<div class="grid2">
-<div class="card"><h3>두 가지를 예측했어요</h3><ul class="tips"><li><b>만석:</b> 관중 18,000명 초과 여부</li><li><b>초과수요:</b> 잠실 매진(23,750명) 여부. 매진 경기는 실제 수요가 더 컸을 수 있어 분류로 다뤘어요.</li></ul></div>
-<div class="card"><h3>입력 변수</h3><p style="margin:0">요일, 홈팀, 원정팀, 휴일 여부, 휴일 전날 여부, 시즌 초반(3~4월), 홈·원정팀의 전달 기준 승률</p></div>
-</div>
-
-<h2>4. 모델 비교</h2>
-<p class="note" style="font-size:15px">수업에서 배운 5개 알고리즘을 비교했어요. 모델은 <b>롤링 검증</b>(2023→2024, 2023~24→2025) 평균 AUC로 고르고, 마지막에 <b>2026 시즌</b>으로 한 번만 평가했어요. 표의 균형 정확도·재현율·F1은 기준값 0.5일 때 값이에요.</p>
+<p class="note" style="font-size:15px;margin-top:20px">요일, 홈팀, 원정팀, 휴일 여부, 휴일 전날 여부, 시즌 초반(3~4월), 양 팀의 전달 기준 승률로 <b>만석(18,000명 초과)</b>과 <b>초과수요(잠실 매진)</b>를 예측했어요. 수업에서 배운 5개 알고리즘을 롤링 검증 평균 AUC로 비교하고, 2026 시즌으로 한 번만 평가했어요. 표의 균형 정확도·재현율·F1은 기준값 0.5일 때 값이에요.</p>
 <div class="grid2">
 <div class="card" style="overflow-x:auto"><h3>만석 (18,000명 초과)</h3><table id="r18"></table></div>
 <div class="card" style="overflow-x:auto"><h3>초과수요 (매진)</h3><table id="rSell"></table></div>
 </div>
 <div class="card" style="margin-top:20px"><h3>최종 모델: 로지스틱 회귀</h3><ul class="tips">
 <li><b>만석:</b> 검증 AUC 1위가 로지스틱이었어요.</li>
-<li><b>초과수요:</b> 검증 AUC는 나이브베이즈가 가장 높았지만, 예측값의 90%가 0.01 이하나 0.99 이상에 몰려 등급 기준을 정할 수 없었어요. 그래서 차이가 0.02인 로지스틱을 골랐어요. 계수로 이유를 설명할 수 있다는 장점도 있어요.</li>
-<li><b>기준값</b>은 모두 검증 데이터로 정했어요. 만석은 재현율 95%를 지키는 값, 초과수요는 균형 정확도가 가장 높은 값, 3층 개방 검토는 초과수요 확률 상위 20%예요.</li></ul></div>
+<li><b>초과수요:</b> 나이브베이즈의 검증 AUC가 가장 높았지만 예측값의 90%가 0.01 이하나 0.99 이상에 몰려 등급 기준을 정할 수 없었어요. 그래서 차이가 0.02인 로지스틱을 골랐어요.</li>
+<li><b>기준값</b>은 검증 데이터로 정했어요. 만석은 재현율 95%, 초과수요는 균형 정확도 최대, 3층 개방 검토는 초과수요 확률 상위 20%예요.</li></ul></div>
+<div class="card" style="overflow-x:auto;margin-top:20px"><h3>2026 백테스트</h3><table id="bt"></table>
+<p class="note" style="margin-top:10px">'3층 개방 검토' 39경기 중 38경기가 실제 매진이었고(정밀도 97%), 만석 판정은 18,000명 초과 경기 122개 중 121개를 잡았어요(재현율 99%). 대신 18,000명 이하 경기 22개 중 17개도 만석으로 판정했어요. 사람이 몰리는 경기를 놓치는 쪽이 더 위험하다고 보고 기준을 낮게 잡은 결과예요.</p></div>
+<div class="card" style="margin-top:20px"><h3>수요를 움직이는 요인 (만석 모델 계수)</h3><div class="chart" id="cCoef"></div></div>
 
-<h2>5. 2026 백테스트</h2>
-<p class="note" style="font-size:15px">2023~2025로 학습한 모델이 2026 경기를 어떤 등급으로 판정했는지, 실제 관중과 비교했어요.</p>
-<div class="card" style="overflow-x:auto"><table id="bt"></table></div>
-<div class="grid2" style="margin-top:20px">
-<div class="card"><h3>잘된 점</h3><p style="margin:0">'3층 개방 검토' 39경기 중 38경기가 실제 매진이었어요(정밀도 97%). 만석 판정은 18,000명 초과 경기 122개 중 121개를 잡았어요(재현율 99%).</p></div>
-<div class="card"><h3>아쉬운 점</h3><p style="margin:0">18,000명 이하 경기 22개 중 17개도 만석으로 판정했어요. 사람이 몰리는 경기를 놓치는 쪽이 더 위험하다고 보고 기준을 낮게 잡은 결과예요.</p></div>
+<h2>4. 지하철 영향 분석</h2>
+<div class="card"><h3>방법</h3><p style="margin:0">경기가 있는 날의 시간대별 승하차를, 같은 해·같은 요일 유형(평일·금·토·일/공휴일)이면서 앞뒤 6주 안의 <b>경기 없는 날 중앙값</b>과 비교해 경기 때문에 늘어난 인원을 구했어요. 더블헤더를 뺀 단일 경기 <span id="nG"></span>일을 분석했어요.</p></div>
+<div class="grid3" style="margin-top:20px" id="subStats"></div>
+<div class="card" style="margin-top:20px"><h3>시작 시간별 지하철 이용 (관중 18,000명 기준, 4개 역 합계)</h3>
+<div class="seg" id="profBtns" style="margin-bottom:10px"></div><div class="chart" id="cProf"></div></div>
+<div class="card" style="overflow-x:auto;margin-top:20px"><h3>시작 시간별 혼잡 정점</h3><table id="profT"></table></div>
+
+<h2>5. 2027 시나리오</h2>
+<div class="grid2">
+<div class="card" style="overflow-x:auto"><h3>역 배분 (평일 18:30 경기, 21~22시 승차)</h3><table id="scT"></table><p class="note" style="margin-top:8px">A: 2호선 이용객은 잠실새내역, 9호선 이용객은 봉은사역으로 이동 / B: 두 출입로로 반씩 나뉨</p></div>
+<div class="card" style="overflow-x:auto"><h3>퇴장 소요시간 (18,000명)</h3><table id="egT"></table><p class="note" style="margin-top:8px">통과율: 영국 경기장 안전 지침(Green Guide) 평지 최대 1m당 분당 82명, 실제 경기장 관측 60명 미만. 출입로 폭은 공개되지 않아 가정값이에요.</p></div>
 </div>
 
-<h2>6. 수요를 움직이는 요인</h2>
-<p class="note" style="font-size:15px">만석 모델의 로지스틱 계수예요. 오른쪽(+)일수록 18,000명을 넘을 가능성이 커져요.</p>
-<div class="card"><div class="chart" id="cCoef"></div></div>
-
-<h2>7. 한계</h2>
+<h2>6. 한계</h2>
 <div class="card"><ul class="tips">
-<li><b>수요 증가 추세:</b> 18,000명 초과 비율이 해마다 크게 올라(40%→85%), 과거 데이터로 학습한 모델은 다음 해 수요를 낮게 잡는 경향이 있어요. 2027 예측에는 2023~2026 전체로 다시 학습한 모델을 썼어요.</li>
-<li><b>매진 경기의 실제 수요:</b> 23,750명에서 잘려 있어 실제로 몇 명이 오려 했는지는 알 수 없어요.</li>
-<li><b>경기장 변화:</b> 주경기장의 위치, 교통, 새 경기장 효과가 수요에 주는 영향은 반영하지 못했어요.</li>
-<li><b>2027 일정과 순위:</b> 아직 없어서 경기 유형별로 예측했어요.</li>
-<li>홈팀 승률 계수가 약간 음수로 나왔는데, 값이 작고 다른 변수와 겹쳐 해석하지 않았어요.</li></ul></div>
+<li><b>가정값:</b> 출입로 폭, 입장구 수(12개), 열차 정원(1,600명), 2027 역 배분, 입장 시작 시간은 공식 수치가 아니에요.</li>
+<li><b>지하철 외 수단:</b> 버스·도보·차량 이용은 데이터에 없어요.</li>
+<li><b>설명력:</b> 관중 수와 지하철 초과 인원의 회귀 R²는 입장 <span class="r2a"></span>, 퇴장 <span class="r2d"></span>로 경기마다 편차가 커요.</li>
+<li><b>수요 추세:</b> 18,000명 초과 비율이 해마다 크게 올라(40%→85%) 과거 데이터로 학습한 모델은 수요를 낮게 잡는 경향이 있어요.</li>
+<li><b>매진 경기:</b> 23,750명에서 잘려 있어 실제 수요는 알 수 없어요.</li>
+<li><b>경기장 변화:</b> 주경기장의 실제 동선·출구 위치·새 경기장 효과는 반영하지 못했어요.</li></ul></div>
 </section>
 </main>
-<footer>인공지능개론 기말 프로젝트 · 송예진 · 데이터: KBO, 기상청 ASOS</footer>
+<footer>인공지능개론 기말 프로젝트 · 송예진 · 데이터: KBO, 서울교통공사</footer>
 <div class="tt" id="tt"></div>
 <script src="data.js"></script>
+<script src="data2.js"></script>
 <script>
 const C=D.cfg, TEAMS=['KIA','KT','LG','NC','SSG','두산','롯데','삼성','키움','한화'], DOW=['월','화','수','목','금','토','일'];
 const TN=['보통','만석','초과수요','3층 개방 검토'], FAN=['여유','혼잡','매우 혼잡','최고 혼잡'], ICON=['✓','!','!!','▲'];
+const STARTS=['14:00','17:00','18:00','18:30'];
 const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+const r100=n=>Math.round(n/100)*100;
 function tierOf(p){if(!p)return null;const[a,b]=p;return b>=C.t3_final?3:b>=C.t2?2:a>=C.t1?1:0}
 function look(s){const early=+(s.month<=4),dow=+s.dow;const off=+(dow>=5||s.day==='hol');let eve=+(dow===4||dow===5||s.day==='eve');if(dow===6)eve=+(s.day==='eve');
  const ht=early?'-':s.ht,at=early?'-':s.at;return D.grid[[early,dow,off,eve,s.home,s.away,ht,at].join('|')]}
-function form(id,cb){const f=document.getElementById(id);
+const dcls=s=>(s.day==='hol'||+s.dow===6)?'휴일':(+s.dow===5?'토':'평일');
+const ncls=s=>dcls(s)==='휴일'?'일':dcls(s);
+const recStart=s=>S.rec[dcls(s)][s.month];
+const sh=st=>+st.slice(0,2)+(st.endsWith('30')?.5:0);
+function sim(s){const p=look(s);const t=tierOf(p);const N=t>=1?18000:S.nlow;const st=s.start==='auto'?recStart(s):s.start;const pr=S.prof[st];
+ const arr={},dep={};for(const h in pr.off)arr[h]=N*S.ra*pr.off[h];for(const h in pr.on)dep[h]=N*S.rd*pr.on[h];
+ const aPk=+Object.keys(pr.off).reduce((a,b)=>pr.off[a]>pr.off[b]?a:b),dPk=+Object.keys(pr.on).reduce((a,b)=>pr.on[a]>pr.on[b]?a:b);
+ const allArrPeak=N*pr.off[aPk],cap=S.A.gates*S.A.gate_rate,wait=Math.max(0,(allArrPeak-cap)/cap*60);
+ const eg=[N/(S.A.wdef*S.A.rate[1]),N/(S.A.wdef*S.A.rate[0])];
+ const nk=ncls(s);const nrm=k=>S.normal[k][nk].on[dPk]||S.normal[k]['평일'].on[dPk];
+ const stLoad={잠실새내:{n:nrm('잠실새내')},봉은사:{n:nrm('봉은사')}};
+ stLoad.잠실새내.B=stLoad.잠실새내.n+dep[dPk]*.5;stLoad.봉은사.B=stLoad.봉은사.n+dep[dPk]*.5;
+ stLoad.잠실새내.A=stLoad.잠실새내.n+dep[dPk]*(S.share.dep['종합운동장(2)']+S.share.dep['잠실새내(2)']);stLoad.봉은사.A=stLoad.봉은사.n+dep[dPk]*(S.share.dep['종합운동장(9)']+S.share.dep['봉은사(9)']);
+ return{p,t,N,st,arr,dep,aPk,dPk,allArrPeak,wait,eg,stLoad,gatesNeed:Math.ceil(allArrPeak/S.A.gate_rate)}}
+function form(id,cb,fan){const f=document.getElementById(id);
  f.innerHTML=`<div><label>월</label><select name="month">${[3,4,5,6,7,8,9,10].map(m=>`<option value="${m}" ${m==6?'selected':''}>${m}월</option>`).join('')}</select></div>
  <div><label>요일</label><select name="dow">${DOW.map((d,i)=>`<option value="${i}" ${i==5?'selected':''}>${d}요일</option>`).join('')}</select></div>
  <div><label>날짜 구분</label><select name="day"><option value="wk">평일·주말</option><option value="hol">공휴일</option><option value="eve">공휴일 전날</option></select></div>
+ <div><label>경기 시작 시간</label><select name="start"><option value="auto">자동 (요일·월 기준)</option>${STARTS.map(s=>`<option>${s}</option>`).join('')}</select></div>
  <div><label>홈팀</label><select name="home"><option>LG</option><option>두산</option></select></div>
  <div><label>원정팀</label><select name="away"></select></div>
  <div><label>홈팀 순위권</label><select name="ht"><option>상위권</option><option selected>중위권</option><option>하위권</option></select></div>
  <div><label>원정팀 순위권</label><select name="at"><option>상위권</option><option selected>중위권</option><option>하위권</option></select></div>
- <div class="note">3~4월은 순위가 정해지지 않아 순위권을 쓰지 않아요.</div>`;
+ ${fan?'<div><label>이용할 출입로</label><select name="route"><option value="x">아직 모름</option><option value="b">봉은사 방면</option><option value="s">신천중 방면</option></select></div>':''}
+ <div class="note" style="grid-column:span ${fan?3:4}">3~4월은 순위가 정해지지 않아 순위권을 쓰지 않아요.</div>`;
  const g=()=>Object.fromEntries(new FormData(f));
  const fillAway=()=>{const h=f.home.value,cur=f.away.value;f.away.innerHTML=TEAMS.filter(t=>t!==h).map(t=>`<option ${t===(cur&&cur!==h?cur:'KIA')?'selected':''}>${t}</option>`).join('')};
  fillAway();
  f.addEventListener('change',e=>{if(e.target.name==='home')fillAway();const s=g();f.ht.disabled=f.at.disabled=s.month<=4;cb(g())});
- cb(g());return g}
-const FT={0:['경기 시작 30분 전 도착이면 충분해요.','현장 구매도 가능할 가능성이 높아요.','퇴장 때도 큰 혼잡은 없을 거예요.'],
-1:['경기 시작 1시간 전 도착을 추천해요.','미리 예매하는 게 좋아요.','종합운동장역(2·9호선)이 붐빌 수 있어요. 끝나고 10~15분 뒤에 나오면 덜 붐벼요.'],
-2:['경기 시작 1시간 30분 전 도착을 추천해요.','예매 오픈 직후 예매하세요. 현장 구매는 어려워요.','경기 후 종합운동장역 대신 잠실새내역이나 삼성역까지 걸어가는 것도 방법이에요.','암표 거래는 피하세요.'],
-3:['경기 시작 2시간 전 도착을 추천해요.','예매 오픈 즉시 예매하세요. 표를 못 구할 가능성이 높아요.','지하철 혼잡이 심해요. 끝나고 20분 이상 기다렸다가 나오거나 인근 역을 이용하세요.','암표 거래는 피하세요.']};
-const OA=[['평시 인력으로 운영'],['종합운동장역 지하철 증편 요청','안전요원 증원','퇴장 시 게이트별 분산 안내'],['시차 입장(게이트별 시간대 배정)','시차 퇴장 안내 방송','버스·셔틀 증편','경기장 주변 인파 관리','암표 단속'],['3층 개방 검토 (이동 통로 안전 확보가 전제)','3층 개방 시 교통·입퇴장 대책을 먼저 확정']];
+ cb(g())}
 function msg(s){return (+s.dow===0&&s.day==='wk')?'<div class="card">월요일은 정규 경기가 없어요. 공휴일 경기라면 날짜 구분에서 \'공휴일\'을 골라 주세요.</div>':''}
+const hh=h=>`${h}~${+h+1}시`;
+const tt=document.getElementById('tt');
+function hov(w){w.querySelectorAll('[data-t]').forEach(el=>{el.addEventListener('mousemove',e=>{tt.style.left=e.pageX+'px';tt.style.top=e.pageY+'px';tt.textContent=el.dataset.t;tt.style.opacity=1});el.addEventListener('mouseleave',()=>tt.style.opacity=0)})}
+function hourChart(el,arr,dep,hl){const hs=[];for(let h=9;h<=23;h++)hs.push(h);const W=720,H=230,L=50,B=28,T=14,bw=(W-L-6)/hs.length;
+ const max=Math.max(...hs.map(h=>Math.max(arr[h]||0,dep[h]||0)))*1.15||1;const y=v=>T+(H-T-B)*(1-v/max);
+ let s=`<div class="legend"><span><i style="background:var(--s1)"></i>입장 (역에서 내림)</span><span><i style="background:var(--s2)"></i>퇴장 (역에서 탐)</span></div><svg viewBox="0 0 ${W} ${H}">`;
+ for(let i=0;i<=3;i++){const v=max*i/3;s+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#e7e1d6"/><text x="${L-6}" y="${y(v)+4}" font-size="11" text-anchor="end" fill="#5f5a52">${fmt(r100(v))}</text>`}
+ hs.forEach((h,i)=>{const x=L+i*bw;[[arr[h],'var(--s1)',0],[dep[h],'var(--s2)',1]].forEach(([v,c,k])=>{if(!v)return;const bx=x+bw*.18+k*bw*.32,w=bw*.3;s+=`<path d="M${bx},${H-B}V${y(v)+3}q0,-3 3,-3h${w-6}q3,0 3,3V${H-B}z" fill="${c}"/>`});
+  s+=`<rect x="${x}" y="${T}" width="${bw}" height="${H-B-T}" fill="transparent" data-t="${hh(h)} · 입장 ${fmt(r100(arr[h]||0))}명 · 퇴장 ${fmt(r100(dep[h]||0))}명"/><text x="${x+bw/2}" y="${H-10}" font-size="11.5" text-anchor="middle" fill="${hl.includes(h)?'#d63a1f':'#5f5a52'}" font-weight="${hl.includes(h)?900:400}">${h}시</text>`});
+ el.innerHTML=s+'</svg>';hov(el)}
+// FAN
 form('fFan',s=>{const o=document.getElementById('fanOut');const m=msg(s);if(m){o.innerHTML=m;return}
- const t=tierOf(look(s));o.innerHTML=`<div class="tier t${t}"><div class="ic">${ICON[t]}</div><div><div class="note">${s.month}월 ${DOW[s.dow]}요일 · ${s.home} vs ${s.away}</div><div class="nm">${FAN[t]}</div></div></div>
- <div class="card" style="margin-top:16px"><h3>이렇게 준비하세요</h3><ul class="tips">${FT[t].map(x=>`<li>${x}</li>`).join('')}</ul></div>`});
-const gOps=form('fOps',s=>{const o=document.getElementById('opsOut');const m=msg(s);if(m){o.innerHTML=m;matrix(s);return}
- const p=look(s),t=tierOf(p);let acts=[];for(let i=1;i<=t;i++)OA[i].forEach(a=>acts.push([a,i===t]));if(!t)acts=[[OA[0][0],0]];
- o.innerHTML=`<div class="card"><div class="tier t${t}" style="padding:16px"><div class="ic">${ICON[t]}</div><div><div class="note">대응 등급</div><div class="nm">${TN[t]}</div></div></div>
+ const r=sim(s),t=r.t;const rt=s.route;
+ const risks=['종합운동장역 방면은 통제돼요. 봉은사 방면(봉은교)과 신천중 방면 출입로만 이용할 수 있어요.'];
+ if(t>=1)risks.push(`경기가 끝난 뒤 ${hh(r.dPk)}에 지하철 승차 인원이 평소보다 약 ${fmt(r100(r.dep[r.dPk]))}명 많아져요. 역 입구와 계단에서 밀지 말고 천천히 이동하세요.`);
+ if(rt!=='s')risks.push('봉은사 방면은 봉은교로 올라가는 경사로를 지나요. 어두운 퇴장 시간에는 발밑을 조심하세요.');
+ if(rt!=='b')risks.push(`신천중 방면으로 나가면 잠실새내역이 붐벼요. 퇴장 시간대에 평소의 약 ${(r.stLoad.잠실새내.B/r.stLoad.잠실새내.n).toFixed(1)}배(관중이 두 출입로로 반씩 나뉠 때)까지 늘 수 있어요.`);
+ if(t>=2)risks.push('매진급 수요라 표를 구하지 못한 사람들까지 경기장 주변에 몰릴 수 있어요.');
+ const stTxt=rt==='b'?[['봉은사역',r.stLoad.봉은사]]:rt==='s'?[['잠실새내역',r.stLoad.잠실새내]]:[['잠실새내역',r.stLoad.잠실새내],['봉은사역',r.stLoad.봉은사]];
+ const arriveBy=r.aPk; const waitTxt=r.wait<1?'대기 거의 없음':`약 ${Math.round(r.wait)}분`;
+ o.innerHTML=`<div class="tier t${t}"><div class="ic">${ICON[t]}</div><div><div class="note">${s.month}월 ${DOW[s.dow]}요일 ${r.st} · ${s.home} vs ${s.away}</div><div class="nm">${FAN[t]}</div></div></div>
+ <div class="card"><h3><span class="num">1</span>조심할 점</h3><ul class="tips warn">${risks.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="card"><h3><span class="num">2</span>지하철 혼잡 예보</h3><div class="grid2" style="margin-bottom:14px">
+  <div><div class="mini">입장 때 가장 붐비는 시간</div><div class="big">${hh(r.aPk)}</div></div>
+  <div><div class="mini">퇴장 때 가장 붐비는 시간</div><div class="big">${hh(r.dPk)}</div></div></div>
+  <div class="chart" id="fanChart"></div>
+  <div class="grid2" style="margin-top:14px">${stTxt.map(([n,v])=>`<div><div class="mini">${n} · ${hh(r.dPk)} 승차 (평소 ${fmt(v.n)}명)</div><div class="big">약 ${fmt(r100(v.B))}<small>명 · 평소의 ${(v.B/v.n).toFixed(1)}배</small></div></div>`).join('')}</div></div>
+ <div class="card"><h3><span class="num">3</span>입장·퇴장 예상 소요시간</h3><div class="grid2">
+  <div><div class="mini">${hh(r.aPk)} 도착 시 입장 대기</div><div class="big">${waitTxt}</div><div class="mini">입장구 12개, 1개당 시간당 660명 가정</div></div>
+  <div><div class="mini">경기 종료 후 출입로를 빠져나가는 데</div><div class="big">약 ${Math.round(r.eg[0])}~${Math.round(r.eg[1])}<small>분</small></div><div class="mini">관중 ${fmt(r.N)}명, 출입로 폭 합계 12m 가정</div></div></div></div>
+ <div class="card"><h3><span class="num">4</span>이렇게 움직이세요</h3><ul class="tips">
+  <li>${hh(r.aPk)}을 피해서 ${+r.aPk-1}시 전에 도착하면 입장과 역이 덜 붐벼요.</li>
+  <li>경기가 끝나고 바로 나가기보다 15~20분 기다렸다 나오면 퇴장 정점을 피할 수 있어요.</li>
+  <li>${rt==='b'?'봉은사역이 붐비면 삼성역 방향으로 걸어가는 것도 방법이에요.':rt==='s'?'잠실새내역이 붐비면 잠실역 방향으로 걸어가는 것도 방법이에요.':'들어온 출입로와 반대편 출입로를 이용하면 한쪽에 몰리는 걸 줄일 수 있어요.'}</li>
+  ${t>=2?'<li>예매 오픈 직후 예매하세요. 현장 구매는 어려워요. 암표 거래는 피하세요.</li>':''}</ul></div>`;
+ hourChart(document.getElementById('fanChart'),r.arr,r.dep,[r.aPk,r.dPk])},true);
+// OPS
+const OA=[['평시 인력으로 운영'],['지하철 증편 요청 (퇴장 정점 시간대)','안전요원 증원 (두 출입로·경사로 집중 배치)','퇴장 시 출입로별 분산 안내'],['시차 입장 (구역별 입장 시간 배정)','시차 퇴장 안내 방송 (구역별 10~15분 간격)','버스·셔틀 증편','경기장 주변 인파 관리','암표 단속'],['3층 개방 검토 (이동 통로 안전 확보가 전제)','3층 개방 시 교통·입퇴장 대책을 먼저 확정']];
+form('fOps',s=>{const o=document.getElementById('opsOut');const m=msg(s);if(m){o.innerHTML=m;matrix(s);return}
+ const r=sim(s),t=r.t,p=r.p;let acts=[];for(let i=1;i<=t;i++)OA[i].forEach(a=>acts.push([a,i===t]));if(!t)acts=[[OA[0][0],0]];
+ const trains=r.dep[r.dPk]/S.A.train;
+ const egRows=S.A.widths.map(w=>`<tr><td>${w}m</td><td class="n">${Math.round(r.N/(w*S.A.rate[1]))}분</td><td class="n">${Math.round(r.N/(w*S.A.rate[0]))}분</td></tr>`).join('');
+ o.innerHTML=`<div class="grid2">
+ <div class="card"><div class="tier t${t}" style="padding:16px"><div class="ic">${ICON[t]}</div><div><div class="note">대응 등급 · ${r.st} 시작</div><div class="nm">${TN[t]}</div></div></div>
  <div style="margin-top:18px"><div class="note">18,000명 초과 확률 (만석 기준 ${C.t1})</div><div class="prob"><span style="width:${p[0]*100}%"></span></div><b>${(p[0]*100).toFixed(0)}%</b></div>
- <div style="margin-top:12px"><div class="note">매진급 수요 확률 (초과수요 기준 ${C.t2}, 3층 검토 기준 ${C.t3_final.toFixed(2)})</div><div class="prob"><span style="width:${p[1]*100}%"></span></div><b>${(p[1]*100).toFixed(0)}%</b></div></div>
- <div class="card"><h3>권장 조치</h3><ul class="check">${acts.map(([a,n])=>`<li class="${n?'new':''}">${a}</li>`).join('')}</ul><p class="note">빨간 표시는 이 등급에서 새로 추가되는 조치예요.</p></div>`;matrix(s)});
+ <div style="margin-top:12px"><div class="note">매진급 수요 확률 (초과수요 기준 ${C.t2}, 3층 검토 기준 ${C.t3_final.toFixed(2)})</div><div class="prob"><span style="width:${p[1]*100}%"></span></div><b>${(p[1]*100).toFixed(0)}%</b></div>
+ <p class="mini" style="margin-top:12px">아래 계산은 예상 관중 ${fmt(r.N)}명 기준이에요 (만석 이상은 18,000명, 보통은 2026 시즌 18,000명 이하 경기 평균 약 15,000명).</p></div>
+ <div class="card"><h3>권장 조치</h3><ul class="check">${acts.map(([a,n])=>`<li class="${n?'new':''}">${a}</li>`).join('')}</ul><p class="note">빨간 표시는 이 등급에서 새로 추가되는 조치예요.</p></div></div>
+ <div class="card"><h3>대중교통 대책</h3><div class="grid3" style="margin-bottom:14px">
+  <div><div class="mini">입장 정점 (역 하차 증가)</div><div class="big">${hh(r.aPk)}</div><div class="mini">약 ${fmt(r100(r.arr[r.aPk]))}명 증가</div></div>
+  <div><div class="mini">퇴장 정점 (역 승차 증가)</div><div class="big">${hh(r.dPk)}</div><div class="mini">약 ${fmt(r100(r.dep[r.dPk]))}명 증가</div></div>
+  <div><div class="mini">증편 규모 (1편성 1,600명 가정)</div><div class="big">약 ${trains.toFixed(1)}<small>편 분량</small></div><div class="mini">${hh(r.dPk)} 집중 투입</div></div></div>
+  <div class="chart" id="opsChart"></div>
+  <div style="overflow-x:auto;margin-top:16px"><table><tr><th>${hh(r.dPk)} 승차</th><th class="n">평소</th><th class="n">A. 노선 유지</th><th class="n">B. 출입로 5:5</th></tr>
+  ${['잠실새내','봉은사'].map(k=>{const v=r.stLoad[k];return`<tr><td>${k}역</td><td class="n">${fmt(v.n)}명</td><td class="n">${fmt(r100(v.A))}명 (${(v.A/v.n).toFixed(1)}배)</td><td class="n">${fmt(r100(v.B))}명 (${(v.B/v.n).toFixed(1)}배)</td></tr>`}).join('')}</table>
+  <p class="note" style="margin-top:8px">관중을 두 출입로로 고르게 나누면 한 역에 몰리는 부담을 크게 줄일 수 있어요.</p></div></div>
+ <div class="grid2"><div class="card"><h3>출입로 위험: 퇴장 소요시간</h3><table><tr><th>출입로 폭 합계</th><th class="n">지침 최대 (분당 82명/m)</th><th class="n">관측 수준 (60명/m)</th></tr>${egRows}</table><p class="note" style="margin-top:8px">2027 출입로 폭은 공개되지 않아 시나리오로 보여 줘요. 출입로당 약 ${fmt(r.N/2)}명이 지나가요(5:5 기준).</p></div>
+ <div class="card"><h3>인력·시설</h3><div class="kv"><span>필요 입장구</span><b>${r.gatesNeed}개 이상</b><span>근거</span><span>${hh(r.aPk)} 입장 약 ${fmt(r100(r.allArrPeak))}명 ÷ 입장구당 시간당 660명</span><span>12개 운영 시 대기</span><b>${r.wait<1?'거의 없음':'약 '+Math.round(r.wait)+'분'}</b></div>
+ <h3 style="margin-top:18px">시차 퇴장 예시</h3><table><tr><th>순서</th><th>구역</th><th>퇴장 안내</th></tr><tr><td>1</td><td>외야</td><td>경기 종료 직후</td></tr><tr><td>2</td><td>3루 내야</td><td>+10분</td></tr><tr><td>3</td><td>1루 내야·테이블석</td><td>+20분</td></tr></table></div></div>`;
+ hourChart(document.getElementById('opsChart'),r.arr,r.dep,[r.aPk,r.dPk]);matrix(s)},false);
 function matrix(s){const days=[[1,'wk','화'],[2,'wk','수'],[3,'wk','목'],[4,'wk','금'],[5,'wk','토'],[6,'wk','일']];
  let h=`<tr><th>원정팀</th>${days.map(d=>`<th>${d[2]}</th>`).join('')}</tr>`;
  TEAMS.filter(t=>t!==s.home).forEach(a=>{h+=`<tr><th>${a}</th>${days.map(([dw,dy])=>{const t=tierOf(look({...s,dow:dw,day:dy,away:a}));return`<td><span class="cell c${t}" title="${TN[t]}">${TN[t].replace(' 개방 검토','')}</span></td>`}).join('')}</tr>`});
  document.getElementById('mx').innerHTML=h}
-// home stats
+// HOME
 const y26=D.yr.find(r=>r.year===2026);
-document.getElementById('homeStats').innerHTML=[[fmt(y26.avg),'명','2026 잠실 경기당 평균 관중'],[Math.round(y26.over*144),'경기','2026 18,000명 초과 (144경기 중)'],['18,000','석','2027 주경기장 기본 좌석'],[fmt(D.excess/1e4)+'만','명+','2026 기준 18,000석을 넘은 관중 합계']].map(([v,u,l])=>`<div><div class="stat">${v}<small>${u}</small></div><div class="statlab">${l}</div></div>`).join('');
-// scenario
+document.getElementById('homeStats').innerHTML=[['18,000','석','주경기장 기본 좌석'],['2','갈래','진출입로 (봉은사·신천중 방면)'],[fmt(r100(18000*S.rd*S.prof['18:30'].on[21])),'명','평일 경기 후 1시간 지하철 승차 증가'],[(()=>{const n=S.normal.잠실새내.평일.on[21];return((n+18000*S.rd*S.prof['18:30'].on[21]*.984)/n).toFixed(1)})(),'배','잠실새내역에 몰릴 때 평소 대비']].map(([v,u,l])=>`<div><div class="stat">${v}<small>${u}</small></div><div class="statlab">${l}</div></div>`).join('');
+// season
 document.getElementById('scCards').innerHTML=[3,2,1,0].map(i=>`<div class="card"><span class="pill p${i}"><i></i>${TN[i]}</span><div class="stat" style="margin-top:10px">${D.sc[TN[i]]||0}<small>경기</small></div></div>`).join('');
 document.getElementById('candT').innerHTML='<tr><th>날짜</th><th>요일</th><th>홈</th><th>원정</th><th class="n">2026 실제 관중</th></tr>'+D.cand.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="n">${fmt(r[4])}</td></tr>`).join('');
-// results
-function rt(id,rows){const best=rows.filter(r=>r.cv).sort((a,b)=>b.cv-a.cv)[0].model;document.getElementById(id).innerHTML='<tr><th>모델</th><th class="n">검증 AUC</th><th class="n">테스트 AUC</th><th class="n">균형 정확도</th><th class="n">재현율</th><th class="n">F1</th></tr>'+
+// ANALYSIS
+function rt(id,rows){document.getElementById(id).innerHTML='<tr><th>모델</th><th class="n">검증 AUC</th><th class="n">테스트 AUC</th><th class="n">균형 정확도</th><th class="n">재현율</th><th class="n">F1</th></tr>'+
  rows.map(r=>`<tr class="${r.model==='Logistic'?'best':''}"><td>${r.model.replace('Baseline(전부 양성)','기준선(전부 양성)')}</td><td class="n">${r.cv?r.cv.toFixed(3):'–'}</td><td class="n">${r.auc.toFixed(3)}</td><td class="n">${r.bal.toFixed(3)}</td><td class="n">${r.rec.toFixed(3)}</td><td class="n">${r.f1.toFixed(3)}</td></tr>`).join('')}
 rt('r18',D.res.y18);rt('rSell',D.res.sellout);
 document.getElementById('bt').innerHTML='<tr><th>예측 등급</th><th class="n">실제 18,000명 이하</th><th class="n">실제 18,000~매진 전</th><th class="n">실제 매진</th><th class="n">합계</th></tr>'+[3,2,1,0].map(i=>{const r=D.cb[TN[i]];return`<tr><td><span class="pill p${i}"><i></i>${TN[i]}</span></td><td class="n">${r.le18}</td><td class="n">${r.mid}</td><td class="n">${r.sell}</td><td class="n">${r.le18+r.mid+r.sell}</td></tr>`}).join('');
-// charts
-const tt=document.getElementById('tt');
-function hov(svgWrap){svgWrap.querySelectorAll('[data-t]').forEach(el=>{el.addEventListener('mousemove',e=>{tt.style.left=e.pageX+'px';tt.style.top=e.pageY+'px';tt.textContent=el.dataset.t;tt.style.opacity=1});el.addEventListener('mouseleave',()=>tt.style.opacity=0)})}
 function vbar(id,data,max,ref,fmtv){const W=520,H=260,L=48,B=30,T=16,bw=(W-L-10)/data.length;const y=v=>T+(H-T-B)*(1-v/max);
  let s=`<svg viewBox="0 0 ${W} ${H}">`;for(let i=0;i<=4;i++){const v=max*i/4;s+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#e7e1d6"/><text x="${L-8}" y="${y(v)+4}" font-size="11" text-anchor="end" fill="#5f5a52">${fmtv(v)}</text>`}
- data.forEach((d,i)=>{const x=L+i*bw+bw*.22,w=bw*.56,h=H-B-y(d.v);s+=`<path d="M${x},${H-B}V${y(d.v)+4}q0,-4 4,-4h${w-8}q4,0 4,4V${H-B}z" fill="${d.c||'var(--s1)'}"/><rect x="${L+i*bw}" y="${T}" width="${bw}" height="${H-B-T}" fill="transparent" data-t="${d.l}: ${d.tip}"/><text x="${x+w/2}" y="${H-10}" font-size="12" text-anchor="middle" fill="#5f5a52">${d.l}</text>`;if(d.lab)s+=`<text x="${x+w/2}" y="${y(d.v)-6}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#14161a">${d.lab}</text>`});
- if(ref)s+=`<line x1="${L}" x2="${W}" y1="${y(ref.v)}" y2="${y(ref.v)}" stroke="#14161a" stroke-dasharray="4 4" stroke-width="1.5"/><text x="${L+6}" y="${y(ref.v)-6}" font-size="11.5" text-anchor="start" fill="#14161a" font-weight="700">${ref.l}</text>`;
+ data.forEach((d,i)=>{const x=L+i*bw+bw*.22,w=bw*.56;s+=`<path d="M${x},${H-B}V${y(d.v)+4}q0,-4 4,-4h${w-8}q4,0 4,4V${H-B}z" fill="var(--s1)"/><rect x="${L+i*bw}" y="${T}" width="${bw}" height="${H-B-T}" fill="transparent" data-t="${d.l}: ${d.tip}"/><text x="${x+w/2}" y="${H-10}" font-size="12" text-anchor="middle" fill="#5f5a52">${d.l}</text><text x="${x+w/2}" y="${y(d.v)-6}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#14161a">${d.lab}</text>`});
+ if(ref)s+=`<line x1="${L}" x2="${W}" y1="${y(ref.v)}" y2="${y(ref.v)}" stroke="#14161a" stroke-dasharray="4 4" stroke-width="1.5"/><text x="${L+6}" y="${y(ref.v)-6}" font-size="11.5" font-weight="700" fill="#14161a">${ref.l}</text>`;
  const el=document.getElementById(id);el.innerHTML=s+'</svg>';hov(el)}
 vbar('cAvg',D.yr.map(r=>({l:r.year,v:r.avg,tip:fmt(r.avg)+'명',lab:fmt(r.avg)})),24000,{v:18000,l:'주경기장 18,000석'},v=>(v/1000)+'천');
-vbar('cOver',D.yr.map(r=>({l:r.year,v:r.over*100,tip:Math.round(r.over*144)+'/144경기 ('+Math.round(r.over*100)+'%)',lab:Math.round(r.over*100)+'%'})),100,null,v=>v+'%');
+vbar('cOver',D.yr.map(r=>({l:r.year,v:r.over*100,tip:Math.round(r.over*144)+'/144경기',lab:Math.round(r.over*100)+'%'})),100,null,v=>v+'%');
 function hbar(id,rows,min,max,fv,colorOf){const W=760,rh=30,L=90,R=60,H=rows.length*rh+30;const x=v=>L+(W-L-R)*(v-min)/(max-min);
  let s=`<svg viewBox="0 0 ${W} ${H}">`;for(let i=0;i<=4;i++){const v=min+(max-min)*i/4;s+=`<line x1="${x(v)}" x2="${x(v)}" y1="0" y2="${H-24}" stroke="#e7e1d6"/><text x="${x(v)}" y="${H-8}" font-size="11" text-anchor="middle" fill="#5f5a52">${fv(v)}</text>`}
- rows.forEach((r,i)=>{const yy=i*rh+6,h=rh-12,x0=x(Math.max(0,min)),x1=x(r.v),a=Math.min(x0,x1),w=Math.abs(x1-x0);s+=`<text x="${L-10}" y="${yy+h/2+4}" font-size="12.5" text-anchor="end" fill="#14161a">${r.l}</text><rect x="${a}" y="${yy}" width="${Math.max(w,1)}" height="${h}" rx="4" fill="${colorOf(r)}"/><rect x="0" y="${yy-6}" width="${W}" height="${rh}" fill="transparent" data-t="${r.l}: ${r.tip}"/><text x="${r.v>=0?x1+6:x1-6}" y="${yy+h/2+4}" font-size="11.5" font-weight="700" text-anchor="${r.v>=0?'start':'end'}" fill="#14161a">${fv(r.v)}</text>`});
- if(min<0)s+=`<line x1="${x(0)}" x2="${x(0)}" y1="0" y2="${H-24}" stroke="#14161a"/>`;
- const el=document.getElementById(id);el.innerHTML=s+'</svg>';hov(el)}
-hbar('cAway',[...D.aw].reverse().map(r=>({l:r.away,v:r.over*100,tip:`${Math.round(r.over*r.n)}/${r.n}경기, 평균 ${fmt(r.avg)}명`})),0,100,v=>Math.round(v)+'%',()=> 'var(--s1)');
+ rows.forEach((r,i)=>{const yy=i*rh+6,h=rh-12,x0=x(0),x1=x(r.v),a=Math.min(x0,x1),w=Math.abs(x1-x0);s+=`<text x="${L-10}" y="${yy+h/2+4}" font-size="12.5" text-anchor="end" fill="#14161a">${r.l}</text><rect x="${a}" y="${yy}" width="${Math.max(w,1)}" height="${h}" rx="4" fill="${colorOf(r)}"/><rect x="0" y="${yy-6}" width="${W}" height="${rh}" fill="transparent" data-t="${r.l}: ${r.tip}"/><text x="${r.v>=0?x1+6:x1-6}" y="${yy+h/2+4}" font-size="11.5" font-weight="700" text-anchor="${r.v>=0?'start':'end'}" fill="#14161a">${fv(r.v)}</text>`});
+ s+=`<line x1="${x(0)}" x2="${x(0)}" y1="0" y2="${H-24}" stroke="#14161a"/>`;const el=document.getElementById(id);el.innerHTML=s+'</svg>';hov(el)}
 const co=Object.entries(D.coef).filter(([k])=>k!=='pct').map(([k,v])=>({l:['휴일','휴일 전날'].includes(k)?k:'원정 '+k,v,tip:(v>0?'+':'')+v.toFixed(2)})).sort((a,b)=>b.v-a.v);
 document.getElementById('cCoef').insertAdjacentHTML('beforebegin','<div class="legend"><span><i style="background:var(--s2)"></i>수요를 높임 (+)</span><span><i style="background:var(--s1)"></i>수요를 낮춤 (−)</span></div>');
 hbar('cCoef',co,-2.5,2.5,v=>(v>0?'+':'')+v.toFixed(1),r=>r.v>=0?'var(--s2)':'var(--s1)');
-// router
+document.getElementById('nG').textContent=S.games;
+document.querySelectorAll('.r2a').forEach(e=>e.textContent=S.r2.arr);document.querySelectorAll('.r2d').forEach(e=>e.textContent=S.r2.dep);
+document.getElementById('subStats').innerHTML=[[Math.round(S.ra*100)+'%','관중 중 입장 때 4개 역에서 내린 비율 (경기별 중앙값)'],[Math.round(S.rd*100)+'%','관중 중 퇴장 때 4개 역에서 탄 비율'],[Math.round((S.share.dep['종합운동장(2)'])*100)+'%','경기 관련 퇴장 승차 중 종합운동장역(2호선) 비중']].map(([v,l])=>`<div class="card"><div class="stat">${v}</div><div class="statlab">${l}</div></div>`).join('');
+const profFor=st=>{const a={},d={};const pr=S.prof[st];for(const h in pr.off)a[h]=18000*S.ra*pr.off[h];for(const h in pr.on)d[h]=18000*S.rd*pr.on[h];return[a,d]};
+document.getElementById('profBtns').innerHTML=STARTS.map(s=>`<button class="pill" data-s="${s}" style="cursor:pointer;font:inherit;font-weight:900;font-size:12.5px">${s} 시작 (${S.prof[s].n}경기)</button>`).join('');
+const showProf=st=>{const[a,d]=profFor(st);const pk=o=>+Object.keys(o).reduce((x,y)=>o[x]>o[y]?x:y);hourChart(document.getElementById('cProf'),a,d,[pk(a),pk(d)]);document.querySelectorAll('#profBtns .pill').forEach(b=>{b.style.background=b.dataset.s===st?'var(--ink)':'#fff';b.style.color=b.dataset.s===st?'#fff':'var(--ink)'})};
+document.querySelectorAll('#profBtns .pill').forEach(b=>b.addEventListener('click',()=>showProf(b.dataset.s)));showProf('18:30');
+document.getElementById('profT').innerHTML='<tr><th>시작 시간</th><th class="n">분석 경기</th><th>입장 정점</th><th>퇴장 정점</th><th class="n">퇴장 정점 1시간 승차 증가</th></tr>'+STARTS.map(st=>{const[a,d]=profFor(st);const pk=o=>+Object.keys(o).reduce((x,y)=>o[x]>o[y]?x:y);return`<tr><td>${st}</td><td class="n">${S.prof[st].n}</td><td>${hh(pk(a))}</td><td>${hh(pk(d))}</td><td class="n">약 ${fmt(r100(d[pk(d)]))}명</td></tr>`}).join('');
+(()=>{const d=18000*S.rd*S.prof['18:30'].on[21];const n={잠실새내:S.normal.잠실새내.평일.on[21],봉은사:S.normal.봉은사.평일.on[21]};const sa={잠실새내:S.share.dep['종합운동장(2)']+S.share.dep['잠실새내(2)'],봉은사:S.share.dep['종합운동장(9)']+S.share.dep['봉은사(9)']};
+ document.getElementById('scT').innerHTML='<tr><th>역</th><th class="n">평소</th><th class="n">A. 노선 유지</th><th class="n">B. 출입로 5:5</th></tr>'+['잠실새내','봉은사'].map(k=>{const A=n[k]+d*sa[k],B=n[k]+d*.5;return`<tr><td>${k}역</td><td class="n">${fmt(n[k])}명</td><td class="n">${fmt(r100(A))}명 (${(A/n[k]).toFixed(1)}배)</td><td class="n">${fmt(r100(B))}명 (${(B/n[k]).toFixed(1)}배)</td></tr>`}).join('')})();
+document.getElementById('egT').innerHTML='<tr><th>출입로 폭 합계</th><th class="n">지침 최대 (82명)</th><th class="n">관측 수준 (60명)</th></tr>'+S.A.widths.map(w=>`<tr><td>${w}m${w===6?' (2023 계획 경사로 하나)':''}</td><td class="n">${Math.round(18000/(w*82))}분</td><td class="n">${Math.round(18000/(w*60))}분</td></tr>`).join('');
 function route(){const p=(location.hash||'#home').slice(1);document.querySelectorAll('section.page').forEach(s=>s.classList.toggle('on',s.id===p));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 </script>
