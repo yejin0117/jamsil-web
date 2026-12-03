@@ -104,7 +104,7 @@ details summary{cursor:pointer;font-weight:900;color:var(--accent)}
 .src{font-size:12px;color:var(--sub);margin-top:10px}
 
 #intro[hidden]{display:none!important}
-#intro{position:fixed;inset:0;z-index:100;background:#0f1115;overflow:hidden;color:#f5efe2;display:grid;place-items:center;transition:opacity .5s}
+#intro{position:fixed;inset:0;z-index:100;background:#0f1115;overflow:hidden;color:#f5efe2;display:grid;place-items:center;transition:opacity .25s}
 #intro.out{opacity:0;pointer-events:none}
 #intro.shake{animation:shake .25s linear}
 @keyframes shake{0%,100%{transform:none}25%{transform:translate(6px,-4px)}50%{transform:translate(-5px,3px)}75%{transform:translate(3px,4px)}}
@@ -115,7 +115,7 @@ details summary{cursor:pointer;font-weight:900;color:var(--accent)}
 .ilines p small{display:block;font-size:.62em;font-weight:500;color:#b9b2a5;margin-top:10px}
 .iball{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;opacity:0;will-change:transform}
 .iball.pitch{opacity:1;animation:pitch .8s cubic-bezier(.3,.1,.6,1) forwards}
-.iball.hit{opacity:1;animation:hit 1.3s cubic-bezier(.5,0,.85,.4) forwards}
+.iball.hit{opacity:1;animation:hit .75s cubic-bezier(.55,0,.9,.35) forwards}
 @keyframes pitch{from{transform:translate(60vw,-12vh) scale(.3) rotate(0)}to{transform:translate(-28vw,4vh) scale(.55) rotate(-620deg)}}
 @keyframes hit{from{transform:translate(-28vw,4vh) scale(.55) rotate(-620deg)}to{transform:translate(0,0) scale(30) rotate(-300deg)}}
 .ibat{position:absolute;left:-40vw;top:60vh;width:62vw;height:clamp(40px,6vw,70px);border-radius:0 999px 999px 0;
@@ -288,20 +288,20 @@ body.intro-on{overflow:hidden}
 try{// INTRO (첫 방문 1회)
 (function(){const el=document.getElementById('intro');if(!el)return;let seen=false;try{seen=sessionStorage.getItem('introSeen')==='1'}catch(e){}
  const h=(location.hash||'#home').slice(1);if(seen||h!=='home')return;
- el.hidden=false;document.body.classList.add('intro-on');const ts=[];const at=(ms,f)=>ts.push(setTimeout(f,ms));const $=id=>document.getElementById(id);at(9000,()=>end());
+ el.hidden=false;document.body.classList.add('intro-on');const ts=[];const at=(ms,f)=>ts.push(setTimeout(f,ms));const $=id=>document.getElementById(id);at(12000,()=>end());
  const end=()=>{ts.forEach(clearTimeout);el.classList.add('out');document.body.classList.remove('intro-on');try{sessionStorage.setItem('introSeen','1')}catch(e){}
-  setTimeout(()=>el.remove(),550);removeEventListener('keydown',end)};
+  setTimeout(()=>el.remove(),300);removeEventListener('keydown',end)};
  $('iskip').addEventListener('click',end);el.addEventListener('click',e=>{if(e.target.id!=='iskip')end()});addEventListener('keydown',end);
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  at(150,()=>$('il1').classList.add('on'));
- at(1350,()=>{$('il1').classList.remove('on');$('il2').classList.add('on')});
- at(2550,()=>{$('il2').classList.remove('on');$('il3').classList.add('on')});
- if(reduce){at(4300,end);return}
- at(3700,()=>{$('il3').classList.remove('on');$('iball').classList.add('pitch')});
- at(4250,()=>$('ibat').classList.add('swing'));
- at(4500,()=>{$('iball').classList.remove('pitch');$('iball').classList.add('hit');$('iflash').classList.add('on');el.classList.add('shake')});
- at(5800,()=>{el.style.background='#f5efe2'});
- at(6000,end);
+ at(2350,()=>{$('il1').classList.remove('on');$('il2').classList.add('on')});
+ at(4550,()=>{$('il2').classList.remove('on');$('il3').classList.add('on')});
+ if(reduce){at(6800,end);return}
+ at(6900,()=>{$('il3').classList.remove('on');$('iball').classList.add('pitch')});
+ at(7450,()=>$('ibat').classList.add('swing'));
+ at(7700,()=>{$('iball').classList.remove('pitch');$('iball').classList.add('hit');$('iflash').classList.add('on');el.classList.add('shake')});
+ at(8350,()=>{el.style.background='#f5efe2'});
+ at(8450,end);
 })();}catch(e){var _i=document.getElementById("intro");if(_i)_i.remove();document.body.classList.remove("intro-on")}
 </script>
 <script src="data.js"></script>
