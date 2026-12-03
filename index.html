@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>잠실 2027 · 관람 수요 예측</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14181f;--sub:#5d6573;--line:#e3e6ec;--bg:#f6f7f9;--card:#fff;--navy:#10223f;--accent:#257de0;
+--good:#0aac23;--warn:#fbb315;--serious:#f18a59;--crit:#dc3c3d;--s1:#257de0;--s2:#f47230}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;word-break:keep-all}
+a{color:inherit}
+header{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff}
+.bar{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:0 20px;height:60px}
+.logo{font-family:"Archivo Black",sans-serif;letter-spacing:.02em;font-size:18px;text-decoration:none;white-space:nowrap}
+.logo b{color:#9dc8f7}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{padding:8px 14px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap;opacity:.75}
+nav a.on{background:#fff;color:var(--navy);opacity:1}
+main{max-width:1120px;margin:0 auto;padding:40px 20px 80px}
+section.page{display:none}section.page.on{display:block}
+h1{font-size:clamp(30px,4.6vw,52px);line-height:1.2;margin:0 0 18px;font-weight:900;letter-spacing:-.02em}
+h2{font-size:24px;margin:48px 0 14px;font-weight:900;letter-spacing:-.01em}
+h3{font-size:17px;margin:0 0 10px}
+.lead{font-size:18px;color:var(--sub);max-width:760px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.grid2,.grid3,.grid4{grid-template-columns:minmax(0,1fr)}}
+.hero{background:linear-gradient(135deg,#10223f,#1b3f73);color:#fff;border-radius:24px;padding:48px 40px;margin-bottom:28px}
+.hero .lead{color:#c9d6ea}
+.stat{font-family:"Archivo Black",sans-serif;font-size:40px;line-height:1.1}
+.stat small{font-family:"Noto Sans KR";font-size:15px;font-weight:700;margin-left:4px}
+.statlab{font-size:14px;color:var(--sub);margin-top:6px}
+.hero .statlab{color:#c9d6ea}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;background:#fff;color:var(--navy)}
+.btn.ghost{background:transparent;border:1.5px solid #fff;color:#fff}
+form.inp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end}
+@media(max-width:860px){form.inp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+label{display:block;font-size:13px;font-weight:700;color:var(--sub);margin-bottom:6px}
+select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+select:disabled{background:#f0f1f4;color:#9aa1ad}
+.note{font-size:13px;color:var(--sub)}
+.tier{display:flex;align-items:center;gap:16px;border-radius:16px;padding:24px;border:2px solid}
+.tier .ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:900;color:#fff;flex:none}
+.tier .nm{font-size:28px;font-weight:900;line-height:1.2}
+.t0{border-color:var(--good)}.t0 .ic{background:var(--good)}
+.t1{border-color:var(--warn)}.t1 .ic{background:#d99a05}
+.t2{border-color:var(--serious)}.t2 .ic{background:#e0703c}
+.t3{border-color:var(--crit)}.t3 .ic{background:var(--crit)}
+ul.tips{margin:0;padding-left:20px}ul.tips li{margin:6px 0}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;border:1.5px solid;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.p0{border-color:var(--good)}.p0 i{background:var(--good)}
+.p1{border-color:var(--warn)}.p1 i{background:var(--warn)}
+.p2{border-color:var(--serious)}.p2 i{background:var(--serious)}
+.p3{border-color:var(--crit)}.p3 i{background:var(--crit)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:12.5px;color:var(--sub);font-weight:700}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.best td{background:#eef5fd;font-weight:700}
+.mx td{text-align:center;padding:6px 4px}.mx th{text-align:center}
+.cell{display:block;border-radius:8px;padding:6px 2px;font-size:12px;font-weight:700}
+.c0{background:#e6f6e9}.c1{background:#fff3d6}.c2{background:#fde4d7}.c3{background:#fad4d4}
+.prob{height:10px;background:#eef0f4;border-radius:999px;overflow:hidden;margin:6px 0 2px}
+.prob span{display:block;height:100%;background:var(--accent);border-radius:999px}
+.chart{position:relative}
+.chart svg{width:100%;height:auto;display:block}
+.tt{position:absolute;pointer-events:none;background:#14181f;color:#fff;font-size:12.5px;padding:6px 10px;border-radius:8px;white-space:nowrap;opacity:0;transition:opacity .1s;transform:translate(-50%,-110%)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin-bottom:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.check li{list-style:none;margin:8px 0;padding-left:28px;position:relative}
+.check li:before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:6px;background:var(--navy);color:#fff;font-size:12px;display:grid;place-items:center}
+.check li.new:before{background:var(--crit)}
+.check{padding:0;margin:0}
+.steps{counter-reset:s;display:grid;gap:12px}
+.steps div{counter-increment:s;padding-left:44px;position:relative}
+.steps div:before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;display:grid;place-items:center}
+footer{text-align:center;font-size:13px;color:var(--sub);padding:30px 20px 50px}
+details summary{cursor:pointer;font-weight:700;color:var(--accent)}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="#home">JAMSIL<b>2027</b></a>
+<nav><a href="#home" data-p="home">홈</a><a href="#fan" data-p="fan">관중용 · 혼잡 예보</a><a href="#ops" data-p="ops">운영자용 · 대응 등급</a><a href="#analysis" data-p="analysis">분석 결과</a></nav>
+</div></header>
+<main>
+
+<!-- HOME -->
+<section class="page" id="home">
+<div class="hero">
+<div class="kicker" style="color:#9dc8f7">인공지능개론 기말 프로젝트</div>
+<h1>2027 잠실 주경기장,<br>어떤 경기에 사람이 몰릴까?</h1>
+<p class="lead">2027년부터 LG와 두산은 잠실 주경기장에서 홈경기를 치러요. 좌석은 1·2층 18,000석으로, 지금의 잠실야구장(23,750석)보다 적어요. 지난 4시즌 관중 데이터로 18,000명을 넘는 경기와 매진급 경기를 예측하고, 그 결과를 관중과 운영자 모두에게 맞게 보여 줘요.</p>
+<div class="grid4" style="margin-top:32px" id="homeStats"></div>
+<div class="btns"><a class="btn" href="#fan">관중용 혼잡 예보 보기</a><a class="btn ghost" href="#ops">운영자용 대응 등급 보기</a></div>
+</div>
+<h2>문제</h2>
+<div class="grid3">
+<div class="card"><h3>수요는 계속 늘고 있어요</h3><p class="note" style="font-size:15px">잠실 평균 관중은 2023년 15,085명에서 2026년 21,734명으로 늘었어요. 2026 시즌에는 144경기 중 122경기가 18,000명을 넘었어요.</p></div>
+<div class="card"><h3>좌석은 줄어들어요</h3><p class="note" style="font-size:15px">주경기장 주변 MICE 공사로 이동 통로가 제한되어 1·2층 18,000석만 운영해요. 3층은 주요 경기에 한해 개방이 검토되는 공간이에요.</p></div>
+<div class="card"><h3>병목이 생겨요</h3><p class="note" style="font-size:15px">수요가 좌석을 넘는 날에는 경기장 주변과 지하철역에 사람이 몰려요. 어떤 경기가 그런 날인지 미리 알면 교통과 입·퇴장을 준비할 수 있어요.</p></div>
+</div>
+<h2>대응 등급</h2>
+<div class="card"><table>
+<tr><th>등급</th><th>의미</th><th>관중에게는</th></tr>
+<tr><td><span class="pill p0"><i></i>보통</span></td><td>18,000명 이하 예상</td><td>여유</td></tr>
+<tr><td><span class="pill p1"><i></i>만석</span></td><td>18,000석이 찰 것으로 예상</td><td>혼잡</td></tr>
+<tr><td><span class="pill p2"><i></i>초과수요</span></td><td>지금 잠실(23,750석)에서도 매진될 수준의 수요</td><td>매우 혼잡</td></tr>
+<tr><td><span class="pill p3"><i></i>3층 개방 검토</span></td><td>초과수요 중에서도 확률 상위 20%</td><td>최고 혼잡</td></tr>
+</table></div>
+</section>
+
+<!-- FAN -->
+<section class="page" id="fan">
+<div class="kicker">관중용</div>
+<h1>잠실 혼잡 예보</h1>
+<p class="lead">보러 갈 경기의 조건을 고르면 얼마나 붐빌지, 언제 도착하면 좋을지 알려 드려요.</p>
+<div class="card" style="margin-top:24px"><form class="inp" id="fFan"></form></div>
+<div id="fanOut" style="margin-top:20px"></div>
+<p class="note" style="margin-top:16px">※ 혼잡 등급은 2023~2026 잠실 관중 데이터로 학습한 모델의 예측이에요. 도착 시간과 교통 팁은 등급에 따라 정해 둔 안내예요.</p>
+</section>
+
+<!-- OPS -->
+<section class="page" id="ops">
+<div class="kicker">운영자용</div>
+<h1>경기별 대응 등급</h1>
+<p class="lead">경기 조건에 따른 예측 확률과 권장 조치를 확인하고, 시즌 전체에서 어떤 경기 유형에 대응이 필요한지 한눈에 볼 수 있어요.</p>
+<div class="card" style="margin-top:24px"><form class="inp" id="fOps"></form></div>
+<div class="grid2" style="margin-top:20px" id="opsOut"></div>
+<h2>원정팀 × 요일 대응 등급표</h2>
+<p class="note" style="font-size:15px">위에서 고른 홈팀과 순위권 기준이에요. 공휴일이 아닌 날을 기준으로 했어요.</p>
+<div class="card" style="overflow-x:auto"><table class="mx" id="mx"></table></div>
+<h2>시즌 시뮬레이션</h2>
+<p class="note" style="font-size:15px">2027 일정이 아직 없어서, 2026 시즌 잠실 144경기 일정에 최종 모델을 적용해 봤어요.</p>
+<div class="grid4" id="scCards" style="margin-bottom:20px"></div>
+<div class="card"><details><summary>3층 개방 검토 후보 경기 보기 (2026 일정 기준)</summary><div style="overflow-x:auto;margin-top:12px"><table id="candT"></table></div></details></div>
+</section>
+
+<!-- ANALYSIS -->
+<section class="page" id="analysis">
+<div class="kicker">분석 결과</div>
+<h1>데이터와 모델</h1>
+<p class="lead">어떤 데이터로 무엇을 예측했고, 모델이 얼마나 잘 맞혔는지 정리했어요.</p>
+
+<h2>1. 데이터</h2>
+<div class="grid2">
+<div class="card"><h3>사용한 데이터</h3><ul class="tips">
+<li>KBO 잠실 홈경기 관중 수 2022~2026 (시즌당 144경기, 총 720경기)</li>
+<li>KBO 일자별 팀 순위: 매월 1일 기준(전달 마지막 경기일까지)</li>
+<li>공휴일·대체공휴일·선거일</li>
+<li>기상청 ASOS 서울 일별 날씨 → 검토 후 제외</li></ul></div>
+<div class="card"><h3>정리 원칙</h3><ul class="tips">
+<li><b>2022 제외:</b> 코로나 이후 회복기라 수요 수준이 달라요.</li>
+<li><b>날씨 제외:</b> 비가 오면 경기가 취소되어, 열린 경기만으로는 날씨 효과를 배울 수 없어요.</li>
+<li><b>순위는 전달까지만:</b> 시즌 최종 순위는 미래 정보라 쓰지 않았어요. 3~4월은 '시즌 초반'으로 처리했어요.</li></ul></div>
+</div>
+
+<h2>2. 잠실 관중 추이</h2>
+<div class="grid2">
+<div class="card"><h3>경기당 평균 관중</h3><div class="chart" id="cAvg"></div></div>
+<div class="card"><h3>18,000명을 넘은 경기 비율</h3><div class="chart" id="cOver"></div></div>
+</div>
+<div class="card" style="margin-top:20px"><h3>2026 원정팀별 18,000명 초과 비율</h3><div class="chart" id="cAway"></div></div>
+
+<h2>3. 예측 문제와 변수</h2>
+<div class="grid2">
+<div class="card"><h3>두 가지를 예측했어요</h3><ul class="tips"><li><b>만석:</b> 관중 18,000명 초과 여부</li><li><b>초과수요:</b> 잠실 매진(23,750명) 여부. 매진 경기는 실제 수요가 더 컸을 수 있어 분류로 다뤘어요.</li></ul></div>
+<div class="card"><h3>입력 변수</h3><p style="margin:0">요일, 홈팀, 원정팀, 휴일 여부, 휴일 전날 여부, 시즌 초반(3~4월), 홈·원정팀의 전달 기준 승률</p></div>
+</div>
+
+<h2>4. 모델 비교</h2>
+<p class="note" style="font-size:15px">수업에서 배운 5개 알고리즘을 비교했어요. 모델은 <b>롤링 검증</b>(2023→2024, 2023~24→2025) 평균 AUC로 고르고, 마지막에 <b>2026 시즌</b>으로 한 번만 평가했어요. 표의 균형 정확도·재현율·F1은 기준값 0.5일 때 값이에요.</p>
+<div class="grid2">
+<div class="card" style="overflow-x:auto"><h3>만석 (18,000명 초과)</h3><table id="r18"></table></div>
+<div class="card" style="overflow-x:auto"><h3>초과수요 (매진)</h3><table id="rSell"></table></div>
+</div>
+<div class="card" style="margin-top:20px"><h3>최종 모델: 로지스틱 회귀</h3><ul class="tips">
+<li><b>만석:</b> 검증 AUC 1위가 로지스틱이었어요.</li>
+<li><b>초과수요:</b> 검증 AUC는 나이브베이즈가 가장 높았지만, 예측값의 90%가 0.01 이하나 0.99 이상에 몰려 등급 기준을 정할 수 없었어요. 그래서 차이가 0.02인 로지스틱을 골랐어요. 계수로 이유를 설명할 수 있다는 장점도 있어요.</li>
+<li><b>기준값</b>은 모두 검증 데이터로 정했어요. 만석은 재현율 95%를 지키는 값, 초과수요는 균형 정확도가 가장 높은 값, 3층 개방 검토는 초과수요 확률 상위 20%예요.</li></ul></div>
+
+<h2>5. 2026 백테스트</h2>
+<p class="note" style="font-size:15px">2023~2025로 학습한 모델이 2026 경기를 어떤 등급으로 판정했는지, 실제 관중과 비교했어요.</p>
+<div class="card" style="overflow-x:auto"><table id="bt"></table></div>
+<div class="grid2" style="margin-top:20px">
+<div class="card"><h3>잘된 점</h3><p style="margin:0">'3층 개방 검토' 39경기 중 38경기가 실제 매진이었어요(정밀도 97%). 만석 판정은 18,000명 초과 경기 122개 중 121개를 잡았어요(재현율 99%).</p></div>
+<div class="card"><h3>아쉬운 점</h3><p style="margin:0">18,000명 이하 경기 22개 중 17개도 만석으로 판정했어요. 사람이 몰리는 경기를 놓치는 쪽이 더 위험하다고 보고 기준을 낮게 잡은 결과예요.</p></div>
+</div>
+
+<h2>6. 수요를 움직이는 요인</h2>
+<p class="note" style="font-size:15px">만석 모델의 로지스틱 계수예요. 오른쪽(+)일수록 18,000명을 넘을 가능성이 커져요.</p>
+<div class="card"><div class="chart" id="cCoef"></div></div>
+
+<h2>7. 한계</h2>
+<div class="card"><ul class="tips">
+<li><b>수요 증가 추세:</b> 18,000명 초과 비율이 해마다 크게 올라(40%→85%), 과거 데이터로 학습한 모델은 다음 해 수요를 낮게 잡는 경향이 있어요. 2027 예측에는 2023~2026 전체로 다시 학습한 모델을 썼어요.</li>
+<li><b>매진 경기의 실제 수요:</b> 23,750명에서 잘려 있어 실제로 몇 명이 오려 했는지는 알 수 없어요.</li>
+<li><b>경기장 변화:</b> 주경기장의 위치, 교통, 새 경기장 효과가 수요에 주는 영향은 반영하지 못했어요.</li>
+<li><b>2027 일정과 순위:</b> 아직 없어서 경기 유형별로 예측했어요.</li>
+<li>홈팀 승률 계수가 약간 음수로 나왔는데, 값이 작고 다른 변수와 겹쳐 해석하지 않았어요.</li></ul></div>
+</section>
+</main>
+<footer>인공지능개론 기말 프로젝트 · 송예진 · 데이터: KBO, 기상청 ASOS</footer>
+<div class="tt" id="tt"></div>
+<script src="data.js"></script>
+<script>
+const C=D.cfg, TEAMS=['KIA','KT','LG','NC','SSG','두산','롯데','삼성','키움','한화'], DOW=['월','화','수','목','금','토','일'];
+const TN=['보통','만석','초과수요','3층 개방 검토'], FAN=['여유','혼잡','매우 혼잡','최고 혼잡'], ICON=['✓','!','!!','▲'];
+const fmt=n=>Math.round(n).toLocaleString('ko-KR');
+function tierOf(p){if(!p)return null;const[a,b]=p;return b>=C.t3_final?3:b>=C.t2?2:a>=C.t1?1:0}
+function look(s){const early=+(s.month<=4),dow=+s.dow;const off=+(dow>=5||s.day==='hol');let eve=+(dow===4||dow===5||s.day==='eve');if(dow===6)eve=+(s.day==='eve');
+ const ht=early?'-':s.ht,at=early?'-':s.at;return D.grid[[early,dow,off,eve,s.home,s.away,ht,at].join('|')]}
+function form(id,cb){const f=document.getElementById(id);
+ f.innerHTML=`<div><label>월</label><select name="month">${[3,4,5,6,7,8,9,10].map(m=>`<option value="${m}" ${m==6?'selected':''}>${m}월</option>`).join('')}</select></div>
+ <div><label>요일</label><select name="dow">${DOW.map((d,i)=>`<option value="${i}" ${i==5?'selected':''}>${d}요일</option>`).join('')}</select></div>
+ <div><label>날짜 구분</label><select name="day"><option value="wk">평일·주말</option><option value="hol">공휴일</option><option value="eve">공휴일 전날</option></select></div>
+ <div><label>홈팀</label><select name="home"><option>LG</option><option>두산</option></select></div>
+ <div><label>원정팀</label><select name="away"></select></div>
+ <div><label>홈팀 순위권</label><select name="ht"><option>상위권</option><option selected>중위권</option><option>하위권</option></select></div>
+ <div><label>원정팀 순위권</label><select name="at"><option>상위권</option><option selected>중위권</option><option>하위권</option></select></div>
+ <div class="note">3~4월은 순위가 정해지지 않아 순위권을 쓰지 않아요.</div>`;
+ const g=()=>Object.fromEntries(new FormData(f));
+ const fillAway=()=>{const h=f.home.value,cur=f.away.value;f.away.innerHTML=TEAMS.filter(t=>t!==h).map(t=>`<option ${t===(cur&&cur!==h?cur:'KIA')?'selected':''}>${t}</option>`).join('')};
+ fillAway();
+ f.addEventListener('change',e=>{if(e.target.name==='home')fillAway();const s=g();f.ht.disabled=f.at.disabled=s.month<=4;cb(g())});
+ cb(g());return g}
+const FT={0:['경기 시작 30분 전 도착이면 충분해요.','현장 구매도 가능할 가능성이 높아요.','퇴장 때도 큰 혼잡은 없을 거예요.'],
+1:['경기 시작 1시간 전 도착을 추천해요.','미리 예매하는 게 좋아요.','종합운동장역(2·9호선)이 붐빌 수 있어요. 끝나고 10~15분 뒤에 나오면 덜 붐벼요.'],
+2:['경기 시작 1시간 30분 전 도착을 추천해요.','예매 오픈 직후 예매하세요. 현장 구매는 어려워요.','경기 후 종합운동장역 대신 잠실새내역이나 삼성역까지 걸어가는 것도 방법이에요.','암표 거래는 피하세요.'],
+3:['경기 시작 2시간 전 도착을 추천해요.','예매 오픈 즉시 예매하세요. 표를 못 구할 가능성이 높아요.','지하철 혼잡이 심해요. 끝나고 20분 이상 기다렸다가 나오거나 인근 역을 이용하세요.','암표 거래는 피하세요.']};
+const OA=[['평시 인력으로 운영'],['종합운동장역 지하철 증편 요청','안전요원 증원','퇴장 시 게이트별 분산 안내'],['시차 입장(게이트별 시간대 배정)','시차 퇴장 안내 방송','버스·셔틀 증편','경기장 주변 인파 관리','암표 단속'],['3층 개방 검토 (이동 통로 안전 확보가 전제)','3층 개방 시 교통·입퇴장 대책을 먼저 확정']];
+function msg(s){return (+s.dow===0&&s.day==='wk')?'<div class="card">월요일은 정규 경기가 없어요. 공휴일 경기라면 날짜 구분에서 \'공휴일\'을 골라 주세요.</div>':''}
+form('fFan',s=>{const o=document.getElementById('fanOut');const m=msg(s);if(m){o.innerHTML=m;return}
+ const t=tierOf(look(s));o.innerHTML=`<div class="tier t${t}"><div class="ic">${ICON[t]}</div><div><div class="note">${s.month}월 ${DOW[s.dow]}요일 · ${s.home} vs ${s.away}</div><div class="nm">${FAN[t]}</div></div></div>
+ <div class="card" style="margin-top:16px"><h3>이렇게 준비하세요</h3><ul class="tips">${FT[t].map(x=>`<li>${x}</li>`).join('')}</ul></div>`});
+const gOps=form('fOps',s=>{const o=document.getElementById('opsOut');const m=msg(s);if(m){o.innerHTML=m;matrix(s);return}
+ const p=look(s),t=tierOf(p);let acts=[];for(let i=1;i<=t;i++)OA[i].forEach(a=>acts.push([a,i===t]));if(!t)acts=[[OA[0][0],0]];
+ o.innerHTML=`<div class="card"><div class="tier t${t}" style="padding:16px"><div class="ic">${ICON[t]}</div><div><div class="note">대응 등급</div><div class="nm">${TN[t]}</div></div></div>
+ <div style="margin-top:18px"><div class="note">18,000명 초과 확률 (만석 기준 ${C.t1})</div><div class="prob"><span style="width:${p[0]*100}%"></span></div><b>${(p[0]*100).toFixed(0)}%</b></div>
+ <div style="margin-top:12px"><div class="note">매진급 수요 확률 (초과수요 기준 ${C.t2}, 3층 검토 기준 ${C.t3_final.toFixed(2)})</div><div class="prob"><span style="width:${p[1]*100}%"></span></div><b>${(p[1]*100).toFixed(0)}%</b></div></div>
+ <div class="card"><h3>권장 조치</h3><ul class="check">${acts.map(([a,n])=>`<li class="${n?'new':''}">${a}</li>`).join('')}</ul><p class="note">빨간 표시는 이 등급에서 새로 추가되는 조치예요.</p></div>`;matrix(s)});
+function matrix(s){const days=[[1,'wk','화'],[2,'wk','수'],[3,'wk','목'],[4,'wk','금'],[5,'wk','토'],[6,'wk','일']];
+ let h=`<tr><th>원정팀</th>${days.map(d=>`<th>${d[2]}</th>`).join('')}</tr>`;
+ TEAMS.filter(t=>t!==s.home).forEach(a=>{h+=`<tr><th>${a}</th>${days.map(([dw,dy])=>{const t=tierOf(look({...s,dow:dw,day:dy,away:a}));return`<td><span class="cell c${t}" title="${TN[t]}">${TN[t].replace(' 개방 검토','')}</span></td>`}).join('')}</tr>`});
+ document.getElementById('mx').innerHTML=h}
+// home stats
+const y26=D.yr.find(r=>r.year===2026);
+document.getElementById('homeStats').innerHTML=[[fmt(y26.avg),'명','2026 잠실 경기당 평균 관중'],[Math.round(y26.over*144),'경기','2026 18,000명 초과 (144경기 중)'],['18,000','석','2027 주경기장 기본 좌석'],[fmt(D.excess/1e4)+'만','명+','2026 기준 18,000석을 넘은 관중 합계']].map(([v,u,l])=>`<div><div class="stat">${v}<small>${u}</small></div><div class="statlab">${l}</div></div>`).join('');
+// scenario
+document.getElementById('scCards').innerHTML=[3,2,1,0].map(i=>`<div class="card"><span class="pill p${i}"><i></i>${TN[i]}</span><div class="stat" style="margin-top:10px">${D.sc[TN[i]]||0}<small>경기</small></div></div>`).join('');
+document.getElementById('candT').innerHTML='<tr><th>날짜</th><th>요일</th><th>홈</th><th>원정</th><th class="n">2026 실제 관중</th></tr>'+D.cand.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="n">${fmt(r[4])}</td></tr>`).join('');
+// results
+function rt(id,rows){const best=rows.filter(r=>r.cv).sort((a,b)=>b.cv-a.cv)[0].model;document.getElementById(id).innerHTML='<tr><th>모델</th><th class="n">검증 AUC</th><th class="n">테스트 AUC</th><th class="n">균형 정확도</th><th class="n">재현율</th><th class="n">F1</th></tr>'+
+ rows.map(r=>`<tr class="${r.model==='Logistic'?'best':''}"><td>${r.model.replace('Baseline(전부 양성)','기준선(전부 양성)')}</td><td class="n">${r.cv?r.cv.toFixed(3):'–'}</td><td class="n">${r.auc.toFixed(3)}</td><td class="n">${r.bal.toFixed(3)}</td><td class="n">${r.rec.toFixed(3)}</td><td class="n">${r.f1.toFixed(3)}</td></tr>`).join('')}
+rt('r18',D.res.y18);rt('rSell',D.res.sellout);
+document.getElementById('bt').innerHTML='<tr><th>예측 등급</th><th class="n">실제 18,000명 이하</th><th class="n">실제 18,000~매진 전</th><th class="n">실제 매진</th><th class="n">합계</th></tr>'+[3,2,1,0].map(i=>{const r=D.cb[TN[i]];return`<tr><td><span class="pill p${i}"><i></i>${TN[i]}</span></td><td class="n">${r.le18}</td><td class="n">${r.mid}</td><td class="n">${r.sell}</td><td class="n">${r.le18+r.mid+r.sell}</td></tr>`}).join('');
+// charts
+const tt=document.getElementById('tt');
+function hov(svgWrap){svgWrap.querySelectorAll('[data-t]').forEach(el=>{el.addEventListener('mousemove',e=>{tt.style.left=e.pageX+'px';tt.style.top=e.pageY+'px';tt.textContent=el.dataset.t;tt.style.opacity=1});el.addEventListener('mouseleave',()=>tt.style.opacity=0)})}
+function vbar(id,data,max,ref,fmtv){const W=520,H=260,L=48,B=30,T=16,bw=(W-L-10)/data.length;const y=v=>T+(H-T-B)*(1-v/max);
+ let s=`<svg viewBox="0 0 ${W} ${H}">`;for(let i=0;i<=4;i++){const v=max*i/4;s+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#eceef2"/><text x="${L-8}" y="${y(v)+4}" font-size="11" text-anchor="end" fill="#5d6573">${fmtv(v)}</text>`}
+ data.forEach((d,i)=>{const x=L+i*bw+bw*.22,w=bw*.56,h=H-B-y(d.v);s+=`<path d="M${x},${H-B}V${y(d.v)+4}q0,-4 4,-4h${w-8}q4,0 4,4V${H-B}z" fill="${d.c||'var(--s1)'}"/><rect x="${L+i*bw}" y="${T}" width="${bw}" height="${H-B-T}" fill="transparent" data-t="${d.l}: ${d.tip}"/><text x="${x+w/2}" y="${H-10}" font-size="12" text-anchor="middle" fill="#5d6573">${d.l}</text>`;if(d.lab)s+=`<text x="${x+w/2}" y="${y(d.v)-6}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#14181f">${d.lab}</text>`});
+ if(ref)s+=`<line x1="${L}" x2="${W}" y1="${y(ref.v)}" y2="${y(ref.v)}" stroke="#14181f" stroke-dasharray="4 4" stroke-width="1.5"/><text x="${L+6}" y="${y(ref.v)-6}" font-size="11.5" text-anchor="start" fill="#14181f" font-weight="700">${ref.l}</text>`;
+ const el=document.getElementById(id);el.innerHTML=s+'</svg>';hov(el)}
+vbar('cAvg',D.yr.map(r=>({l:r.year,v:r.avg,tip:fmt(r.avg)+'명',lab:fmt(r.avg)})),24000,{v:18000,l:'주경기장 18,000석'},v=>(v/1000)+'천');
+vbar('cOver',D.yr.map(r=>({l:r.year,v:r.over*100,tip:Math.round(r.over*144)+'/144경기 ('+Math.round(r.over*100)+'%)',lab:Math.round(r.over*100)+'%'})),100,null,v=>v+'%');
+function hbar(id,rows,min,max,fv,colorOf){const W=760,rh=30,L=90,R=60,H=rows.length*rh+30;const x=v=>L+(W-L-R)*(v-min)/(max-min);
+ let s=`<svg viewBox="0 0 ${W} ${H}">`;for(let i=0;i<=4;i++){const v=min+(max-min)*i/4;s+=`<line x1="${x(v)}" x2="${x(v)}" y1="0" y2="${H-24}" stroke="#eceef2"/><text x="${x(v)}" y="${H-8}" font-size="11" text-anchor="middle" fill="#5d6573">${fv(v)}</text>`}
+ rows.forEach((r,i)=>{const yy=i*rh+6,h=rh-12,x0=x(Math.max(0,min)),x1=x(r.v),a=Math.min(x0,x1),w=Math.abs(x1-x0);s+=`<text x="${L-10}" y="${yy+h/2+4}" font-size="12.5" text-anchor="end" fill="#14181f">${r.l}</text><rect x="${a}" y="${yy}" width="${Math.max(w,1)}" height="${h}" rx="4" fill="${colorOf(r)}"/><rect x="0" y="${yy-6}" width="${W}" height="${rh}" fill="transparent" data-t="${r.l}: ${r.tip}"/><text x="${r.v>=0?x1+6:x1-6}" y="${yy+h/2+4}" font-size="11.5" font-weight="700" text-anchor="${r.v>=0?'start':'end'}" fill="#14181f">${fv(r.v)}</text>`});
+ if(min<0)s+=`<line x1="${x(0)}" x2="${x(0)}" y1="0" y2="${H-24}" stroke="#14181f"/>`;
+ const el=document.getElementById(id);el.innerHTML=s+'</svg>';hov(el)}
+hbar('cAway',[...D.aw].reverse().map(r=>({l:r.away,v:r.over*100,tip:`${Math.round(r.over*r.n)}/${r.n}경기, 평균 ${fmt(r.avg)}명`})),0,100,v=>Math.round(v)+'%',()=> 'var(--s1)');
+const co=Object.entries(D.coef).filter(([k])=>k!=='pct').map(([k,v])=>({l:['휴일','휴일 전날'].includes(k)?k:'원정 '+k,v,tip:(v>0?'+':'')+v.toFixed(2)})).sort((a,b)=>b.v-a.v);
+document.getElementById('cCoef').insertAdjacentHTML('beforebegin','<div class="legend"><span><i style="background:var(--s2)"></i>수요를 높임 (+)</span><span><i style="background:var(--s1)"></i>수요를 낮춤 (−)</span></div>');
+hbar('cCoef',co,-2.5,2.5,v=>(v>0?'+':'')+v.toFixed(1),r=>r.v>=0?'var(--s2)':'var(--s1)');
+// router
+function route(){const p=(location.hash||'#home').slice(1);document.querySelectorAll('section.page').forEach(s=>s.classList.toggle('on',s.id===p));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
