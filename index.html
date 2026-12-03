@@ -103,6 +103,7 @@ details summary{cursor:pointer;font-weight:900;color:var(--accent)}
 .mapbox svg{width:100%;height:auto;display:block}
 .src{font-size:12px;color:var(--sub);margin-top:10px}
 
+#intro[hidden]{display:none!important}
 #intro{position:fixed;inset:0;z-index:100;background:#0f1115;overflow:hidden;color:#f5efe2;display:grid;place-items:center;transition:opacity .5s}
 #intro.out{opacity:0;pointer-events:none}
 #intro.shake{animation:shake .25s linear}
@@ -283,6 +284,26 @@ body.intro-on{overflow:hidden}
 </main>
 <footer>인공지능개론 기말 프로젝트 · 송예진 · 데이터: KBO, 서울교통공사</footer>
 <div class="tt" id="tt"></div>
+<script>
+try{// INTRO (첫 방문 1회)
+(function(){const el=document.getElementById('intro');if(!el)return;let seen=false;try{seen=sessionStorage.getItem('introSeen')==='1'}catch(e){}
+ const h=(location.hash||'#home').slice(1);if(seen||h!=='home')return;
+ el.hidden=false;document.body.classList.add('intro-on');const ts=[];const at=(ms,f)=>ts.push(setTimeout(f,ms));const $=id=>document.getElementById(id);at(9000,()=>end());
+ const end=()=>{ts.forEach(clearTimeout);el.classList.add('out');document.body.classList.remove('intro-on');try{sessionStorage.setItem('introSeen','1')}catch(e){}
+  setTimeout(()=>el.remove(),550);removeEventListener('keydown',end)};
+ $('iskip').addEventListener('click',end);el.addEventListener('click',e=>{if(e.target.id!=='iskip')end()});addEventListener('keydown',end);
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ at(150,()=>$('il1').classList.add('on'));
+ at(1350,()=>{$('il1').classList.remove('on');$('il2').classList.add('on')});
+ at(2550,()=>{$('il2').classList.remove('on');$('il3').classList.add('on')});
+ if(reduce){at(4300,end);return}
+ at(3700,()=>{$('il3').classList.remove('on');$('iball').classList.add('pitch')});
+ at(4250,()=>$('ibat').classList.add('swing'));
+ at(4500,()=>{$('iball').classList.remove('pitch');$('iball').classList.add('hit');$('iflash').classList.add('on');el.classList.add('shake')});
+ at(5800,()=>{el.style.background='#f5efe2'});
+ at(6000,end);
+})();}catch(e){var _i=document.getElementById("intro");if(_i)_i.remove();document.body.classList.remove("intro-on")}
+</script>
 <script src="data.js"></script>
 <script src="data2.js"></script>
 <script>
@@ -426,24 +447,7 @@ document.getElementById('profT').innerHTML='<tr><th>시작 시간</th><th class=
  document.getElementById('scT').innerHTML='<tr><th>역</th><th class="n">평소</th><th class="n">A. 노선 유지</th><th class="n">B. 출입로 5:5</th></tr>'+['잠실새내','봉은사'].map(k=>{const A=n[k]+d*sa[k],B=n[k]+d*.5;return`<tr><td>${k}역</td><td class="n">${fmt(n[k])}명</td><td class="n">${fmt(r100(A))}명 (${(A/n[k]).toFixed(1)}배)</td><td class="n">${fmt(r100(B))}명 (${(B/n[k]).toFixed(1)}배)</td></tr>`}).join('')})();
 document.getElementById('egT').innerHTML='<tr><th>출입로 폭 합계</th><th class="n">지침 최대 (82명)</th><th class="n">관측 수준 (60명)</th></tr>'+S.A.widths.map(w=>`<tr><td>${w}m${w===6?' (2023 계획 경사로 하나)':''}</td><td class="n">${Math.round(18000/(w*82))}분</td><td class="n">${Math.round(18000/(w*60))}분</td></tr>`).join('');
 
-// INTRO (첫 방문 1회)
-(function(){const el=document.getElementById('intro');let seen=false;try{seen=sessionStorage.getItem('introSeen')==='1'}catch(e){}
- const h=(location.hash||'#home').slice(1);if(seen||h!=='home')return;
- el.hidden=false;document.body.classList.add('intro-on');const ts=[];const at=(ms,f)=>ts.push(setTimeout(f,ms));const $=id=>document.getElementById(id);
- const end=()=>{ts.forEach(clearTimeout);el.classList.add('out');document.body.classList.remove('intro-on');try{sessionStorage.setItem('introSeen','1')}catch(e){}
-  setTimeout(()=>el.remove(),550);removeEventListener('keydown',end)};
- $('iskip').addEventListener('click',end);el.addEventListener('click',e=>{if(e.target.id!=='iskip')end()});addEventListener('keydown',end);
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- at(150,()=>$('il1').classList.add('on'));
- at(1350,()=>{$('il1').classList.remove('on');$('il2').classList.add('on')});
- at(2550,()=>{$('il2').classList.remove('on');$('il3').classList.add('on')});
- if(reduce){at(4300,end);return}
- at(3700,()=>{$('il3').classList.remove('on');$('iball').classList.add('pitch')});
- at(4250,()=>$('ibat').classList.add('swing'));
- at(4500,()=>{$('iball').classList.remove('pitch');$('iball').classList.add('hit');$('iflash').classList.add('on');el.classList.add('shake')});
- at(5800,()=>{el.style.background='#f5efe2'});
- at(6000,end);
-})();
+
 function route(){const p=(location.hash||'#home').slice(1);document.querySelectorAll('section.page').forEach(s=>s.classList.toggle('on',s.id===p));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 </script>
